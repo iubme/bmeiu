@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Panel — IU BME</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--n:#0A1628;--nl:#1a3a6b;--t:#0EA5E9;--tp:#E0F2FE;--g:#F59E0B;--w:#fff;--g50:#F8FAFC;--g100:#F1F5F9;--g200:#E2E8F0;--g500:#64748B;--g700:#334155;--g900:#0F172A;--red:#EF4444;--grn:#22C55E;--sb:240px;}
+body{font-family:'Inter',sans-serif;background:var(--g50);color:var(--g900);display:flex;min-height:100vh;}
+/* SIDEBAR */
+.sb{width:var(--sb);background:var(--n);color:#fff;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto;}
+.sb-logo{padding:20px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-logo h2{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#fff;line-height:1.3;}
+.sb-logo p{font-size:10px;color:rgba(255,255,255,.35);margin-top:3px;}
+.sb-user{padding:14px 20px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-user .nm{font-size:12px;font-weight:600;color:#fff;}
+.sb-user .rl{font-size:10px;color:var(--t);margin-top:2px;text-transform:uppercase;letter-spacing:.5px;}
+nav{padding:10px 0;flex:1;}
+.ns{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.22);padding:14px 20px 5px;}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 20px;font-size:12px;font-weight:500;color:rgba(255,255,255,.62);cursor:pointer;border-left:3px solid transparent;transition:all .2s;white-space:nowrap;}
+.ni:hover{background:rgba(255,255,255,.06);color:#fff;}
+.ni.active{background:rgba(14,165,233,.14);color:var(--t);border-left-color:var(--t);}
+.ni .ic{font-size:15px;width:18px;text-align:center;}
+.sb-bot{padding:14px 20px;border-top:1px solid rgba(255,255,255,.08);}
+.btn-lo{width:100%;padding:9px;background:rgba(239,68,68,.14);color:#FCA5A5;border:1px solid rgba(239,68,68,.18);border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;}
+.btn-lo:hover{background:rgba(239,68,68,.24);}
+/* MAIN */
+.main{margin-left:var(--sb);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:#fff;border-bottom:1px solid var(--g200);padding:0 28px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;gap:12px;}
+.topbar h1{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--n);}
+.cnt{padding:28px;flex:1;}
+/* CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+.sc{background:#fff;border:1px solid var(--g200);border-radius:11px;padding:18px 22px;}
+.sc .num{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--n);}
+.sc .lbl{font-size:11px;color:var(--g500);margin-top:3px;}
+/* TABLES */
+.tc{background:#fff;border:1px solid var(--g200);border-radius:11px;overflow:hidden;margin-bottom:24px;}
+.th{padding:18px 22px;border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.th h3{font-size:15px;font-weight:700;color:var(--n);}
+table{width:100%;border-collapse:collapse;}
+th{background:var(--g50);padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--g200);}
+td{padding:12px 14px;border-bottom:1px solid var(--g100);font-size:13px;color:var(--g700);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--g50);}
+/* BTN */
+.btn{padding:7px 16px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:5px;}
+.btn-p{background:var(--n);color:#fff;}.btn-p:hover{background:var(--nl);}
+.btn-t{background:var(--t);color:#fff;}.btn-t:hover{background:#0284C7;}
+.btn-e{background:var(--tp);color:#0284C7;}.btn-e:hover{background:var(--t);color:#fff;}
+.btn-d{background:#FEF2F2;color:#DC2626;border:1px solid #FECACA;}.btn-d:hover{background:#DC2626;color:#fff;}
+.btn-o{background:#fff;color:var(--g700);border:1px solid var(--g200);}.btn-o:hover{background:var(--g50);}
+/* BADGE */
+.bdg{display:inline-block;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.bdg-t{background:var(--tp);color:#0284C7;}
+.bdg-g{background:#FEF3C7;color:#92400E;}
+.bdg-r{background:#FEF2F2;color:#991B1B;}
+.bdg-gn{background:#DCFCE7;color:#166534;}
+.bdg-gr{background:var(--g100);color:var(--g500);}
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(10,22,40,.65);z-index:200;align-items:center;justify-content:center;padding:16px;}
+.modal-bg.open{display:flex;}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:620px;max-height:92vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.25);}
+.mh{padding:20px 26px;border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1;}
+.mh h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--n);}
+.mb{padding:24px 26px;}
+.mf{padding:16px 26px;border-top:1px solid var(--g200);display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:#fff;}
+.xbtn{background:none;border:none;font-size:20px;cursor:pointer;color:var(--g500);line-height:1;}
+/* FORM */
+.fg{margin-bottom:18px;}
+.fg label{display:block;font-size:12px;font-weight:600;color:var(--g700);margin-bottom:5px;}
+.fg input,.fg textarea,.fg select{width:100%;padding:9px 13px;border:1.5px solid var(--g200);border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;color:var(--g900);outline:none;transition:border-color .2s;background:var(--g50);}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--t);background:#fff;box-shadow:0 0 0 3px rgba(14,165,233,.08);}
+.fg textarea{resize:vertical;min-height:72px;line-height:1.5;}
+.fg .hint{font-size:11px;color:var(--g500);margin-top:4px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+/* UPLOAD */
+.upzone{border:2px dashed var(--g200);border-radius:10px;padding:20px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative;}
+.upzone:hover{border-color:var(--t);background:var(--tp);}
+.upzone input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.upzone .icon{font-size:28px;margin-bottom:6px;}
+.upzone .txt{font-size:13px;font-weight:600;color:var(--g700);}
+.upzone .sub{font-size:11px;color:var(--g500);margin-top:3px;}
+.prev-img{max-width:100%;max-height:140px;border-radius:8px;margin-top:10px;object-fit:cover;}
+.prev-av{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--g200);}
+/* SECTION VIEW */
+.sv{display:none;}.sv.active{display:block;}
+/* TABS */
+.tabs{display:flex;gap:3px;background:var(--g100);border-radius:9px;padding:3px;margin-bottom:20px;}
+.tab{flex:1;padding:7px 10px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;text-align:center;transition:all .2s;border:none;background:none;color:var(--g500);}
+.tab.active{background:#fff;color:var(--n);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.07);}
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--n);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:500;z-index:999;transform:translateY(80px);opacity:0;transition:all .3s;box-shadow:0 8px 24px rgba(0,0,0,.2);}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.ok{background:#166534;}.toast.err{background:#991B1B;}
+/* AVATAR */
+.av-sm{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--n),var(--t));display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;overflow:hidden;}
+.av-sm img{width:100%;height:100%;object-fit:cover;}
+@media(max-width:768px){.sb{transform:translateX(-100%);}.main{margin-left:0;}.stats-row{grid-template-columns:1fr 1fr;}.fr{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-logo"><h2>IU-BME Admin</h2><p>ইসলামী বিশ্ববিদ্যালয়</p></div>
+  <div class="sb-user"><div class="nm" id="sbName">...</div><div class="rl" id="sbRole"></div></div>
+  <nav>
+    <div class="ns">মূল</div>
+    <div class="ni active" data-sec="dashboard"><span class="ic">🏠</span>ড্যাশবোর্ড</div>
+    <div class="ns">কন্টেন্ট</div>
+    <div class="ni" data-sec="siteSettings"><span class="ic">⚙️</span>সাইট সেটিংস</div>
+    <div class="ni" data-sec="logos"><span class="ic">🏛️</span>লোগো ও ব্র্যান্ড</div>
+    <div class="ni" data-sec="notices"><span class="ic">📌</span>নোটিশ</div>
+    <div class="ni" data-sec="news"><span class="ic">📰</span>সংবাদ</div>
+    <div class="ni" data-sec="faculty"><span class="ic">👩‍🏫</span>ফ্যাকাল্টি</div>
+    <div class="ni" data-sec="courses"><span class="ic">📚</span>কোর্স সমূহ</div>
+    <div class="ni" data-sec="labs"><span class="ic">🔬</span>ল্যাবরেটরি</div>
+    <div class="ni" data-sec="research"><span class="ic">🧬</span>গবেষণা ক্ষেত্র</div>
+    <div class="ni" data-sec="collaborations"><span class="ic">🌍</span>আন্তর্জাতিক</div>
+    <div class="ni" data-sec="batches"><span class="ic">🎓</span>ব্যাচ</div>
+    <div class="ni" data-sec="alumni"><span class="ic">🏆</span>অ্যালামনাই</div>
+    <div class="ns">অ্যাকাউন্ট</div>
+    <div class="ni" id="usersNav" style="display:none" data-sec="users"><span class="ic">👥</span>ইউজার ম্যানেজ</div>
+    <div class="ni" data-sec="changePwd"><span class="ic">🔑</span>পাসওয়ার্ড বদলান</div>
+  </nav>
+  <div class="sb-bot"><form onsubmit="logout(event)"><button class="btn-lo" type="submit">লগআউট করুন</button></form></div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <h1 id="topTitle">ড্যাশবোর্ড</h1>
+    <div style="display:flex;gap:8px;">
+      <a href="/" target="_blank" class="btn btn-o">🔗 সাইট দেখুন</a>
+    </div>
+  </div>
+  <div class="cnt">
+
+    <!-- DASHBOARD -->
+    <div class="sv active" id="sv-dashboard">
+      <div class="stats-row" id="dashStats"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+        <div class="tc"><div class="th"><h3>সাম্প্রতিক নোটিশ</h3><button class="btn btn-p" onclick="nav('notices')">সব দেখুন →</button></div><div id="dashN" style="padding:14px;font-size:13px;"></div></div>
+        <div class="tc"><div class="th"><h3>সাম্প্রতিক সংবাদ</h3><button class="btn btn-p" onclick="nav('news')">সব দেখুন →</button></div><div id="dashNw" style="padding:14px;font-size:13px;"></div></div>
+      </div>
+    </div>
+
+    <!-- SITE SETTINGS -->
+    <div class="sv" id="sv-siteSettings">
+      <div class="tc">
+        <div class="th"><h3>⚙️ সাইট সেটিংস — প্রতিটি শব্দ এডিট করুন</h3><button class="btn btn-p" onclick="saveSite()">💾 সেভ করুন</button></div>
+        <div style="padding:24px;">
+          <div class="tabs"><button class="tab active" onclick="switchTab(this,'tab-general')">সাধারণ</button><button class="tab" onclick="switchTab(this,'tab-hero')">Hero সেকশন</button><button class="tab" onclick="switchTab(this,'tab-about')">পরিচিতি</button><button class="tab" onclick="switchTab(this,'tab-contact')">যোগাযোগ</button></div>
+          <div id="tab-general">
+            <div class="fr">
+              <div class="fg"><label>বিশ্ববিদ্যালয়ের নাম (EN)</label><input id="s_university_name" placeholder="Islamic University"/></div>
+              <div class="fg"><label>বিশ্ববিদ্যালয়ের নাম (BN)</label><input id="s_university_name_bn" placeholder="ইসলামী বিশ্ববিদ্যালয়"/></div>
+            </div>
+            <div class="fr">
+              <div class="fg"><label>বিভাগের নাম (EN)</label><input id="s_department_name" placeholder="Department of Biomedical Engineering"/></div>
+              <div class="fg"><label>বিভাগের নাম (BN)</label><input id="s_department_name_bn" placeholder="বায়োমেডিকেল ইঞ্জিনিয়ারিং বিভাগ"/></div>
+            </div>
+            <div class="fr">
+              <div class="fg"><label>Short Name</label><input id="s_department_short" placeholder="BME"/></div>
+              <div class="fg"><label>প্রতিষ্ঠার বছর</label><input id="s_established" placeholder="2010"/></div>
+            </div>
+            <div class="fr">
+              <div class="fg"><label>মোট শিক্ষার্থী</label><input type="number" id="s_total_students"/></div>
+              <div class="fg"><label>মোট শিক্ষক</label><input type="number" id="s_total_faculty"/></div>
+            </div>
+            <div class="fr">
+              <div class="fg"><label>আন্তর্জাতিক সহযোগিতা</label><input type="number" id="s_intl_collaborations"/></div>
+              <div class="fg"><label>আন্তর্জাতিক শিক্ষার্থী</label><input type="number" id="s_intl_students"/></div>
+            </div>
+            <div class="fg"><label>Footer বিবরণ</label><textarea id="s_footer_text"></textarea></div>
+          </div>
+          <div id="tab-hero" style="display:none;">
+            <div class="fg"><label>Hero শিরোনাম (বড় লেখা)</label><input id="s_hero_headline" placeholder="Engineering the Future of Human Health"/><div class="hint">শেষ শব্দটি রঙিন হবে — সে অনুযায়ী লিখুন।</div></div>
+            <div class="fg"><label>Hero বিবরণ (ছোট প্যারাগ্রাফ)</label><textarea id="s_hero_subtext" rows="4"></textarea></div>
+            <div class="fr">
+              <div class="fg"><label>Button 1 লেখা</label><input id="s_hero_btn1_text" placeholder="Explore Programs"/></div>
+              <div class="fg"><label>Button 1 লিংক</label><input id="s_hero_btn1_link" placeholder="#academic"/></div>
+            </div>
+            <div class="fr">
+              <div class="fg"><label>Button 2 লেখা</label><input id="s_hero_btn2_text" placeholder="Research Areas"/></div>
+              <div class="fg"><label>Button 2 লিংক</label><input id="s_hero_btn2_link" placeholder="#research"/></div>
+            </div>
+          </div>
+          <div id="tab-about" style="display:none;">
+            <div class="fg"><label>About Section শিরোনাম</label><input id="s_about_title"/></div>
+            <div class="fg"><label>About বিবরণ (প্যারাগ্রাফ)</label><textarea id="s_about_text" rows="5"></textarea></div>
+            <div class="fg"><label>Vision</label><textarea id="s_about_vision" rows="3"></textarea></div>
+            <div class="fg"><label>Mission</label><textarea id="s_about_mission" rows="3"></textarea></div>
+          </div>
+          <div id="tab-contact" style="display:none;">
+            <div class="fr">
+              <div class="fg"><label>ফোন নম্বর</label><input id="s_phone"/></div>
+              <div class="fg"><label>ইমেইল</label><input id="s_email"/></div>
+            </div>
+            <div class="fg"><label>ঠিকানা</label><input id="s_address"/></div>
+            <div class="fg"><label>অফিস সময়</label><input id="s_office_hours"/></div>
+            <div class="fg"><label>Google Maps লিংক</label><input id="s_map_link" placeholder="https://maps.google.com/..."/></div>
+            <div class="fr">
+              <div class="fg"><label>Facebook লিংক</label><input id="s_facebook_link" placeholder="https://facebook.com/..."/></div>
+              <div class="fg"><label>LinkedIn লিংক</label><input id="s_linkedin_link" placeholder="https://linkedin.com/..."/></div>
+            </div>
+            <div class="fg"><label>YouTube লিংক</label><input id="s_youtube_link" placeholder="https://youtube.com/..."/></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGOS -->
+    <div class="sv" id="sv-logos">
+      <div class="tc">
+        <div class="th"><h3>🏛️ লোগো ম্যানেজমেন্ট</h3></div>
+        <div style="padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div>
+            <div class="fg"><label>বিশ্ববিদ্যালয়ের লোগো</label></div>
+            <div class="upzone" onclick="document.getElementById('univLogoFile').click()">
+              <input type="file" id="univLogoFile" accept="image/*" onchange="uploadLogo(this,'university_logo','univLogoPreview')"/>
+              <div class="icon">🏛️</div><div class="txt">বিশ্ববিদ্যালয়ের লোগো আপলোড করুন</div>
+              <div class="sub">PNG/SVG পছন্দনীয় (transparent background)</div>
+            </div>
+            <div id="univLogoPreview" style="margin-top:12px;text-align:center;"></div>
+          </div>
+          <div>
+            <div class="fg"><label>বিভাগের লোগো</label></div>
+            <div class="upzone" onclick="document.getElementById('deptLogoFile').click()">
+              <input type="file" id="deptLogoFile" accept="image/*" onchange="uploadLogo(this,'department_logo','deptLogoPreview')"/>
+              <div class="icon">🔬</div><div class="txt">বিভাগের লোগো আপলোড করুন</div>
+              <div class="sub">PNG/SVG পছন্দনীয় (transparent background)</div>
+            </div>
+            <div id="deptLogoPreview" style="margin-top:12px;text-align:center;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTICES -->
+    <div class="sv" id="sv-notices">
+      <div class="tc">
+        <div class="th"><h3>📌 নোটিশ বোর্ড</h3><button class="btn btn-p" onclick="openModal('notice')">+ নতুন নোটিশ</button></div>
+        <table><thead><tr><th>শিরোনাম</th><th>তারিখ</th><th>অগ্রাধিকার</th><th>লিংক</th><th>অ্যাকশন</th></tr></thead><tbody id="tb-notices"></tbody></table>
+      </div>
+    </div>
+
+    <!-- NEWS -->
+    <div class="sv" id="sv-news">
+      <div class="tc">
+        <div class="th"><h3>📰 সংবাদ তালিকা</h3><button class="btn btn-p" onclick="openModal('news')">+ নতুন সংবাদ</button></div>
+        <table><thead><tr><th>শিরোনাম</th><th>তারিখ</th><th>ক্যাটাগরি</th><th>ছবি</th><th>অ্যাকশন</th></tr></thead><tbody id="tb-news"></tbody></table>
+      </div>
+    </div>
+
+    <!-- FACULTY -->
+    <div class="sv" id="sv-faculty">
+      <div class="tc">
+        <div class="th"><h3>👩‍🏫 ফ্যাকাল্টি সদস্য</h3><button class="btn btn-p" onclick="openModal('faculty')">+ নতুন সদস্য যোগ</button></div>
+        <table><thead><tr><th>ছবি</th><th>নাম</th><th>পদবি</th><th>বিশেষজ্ঞতা</th><th>ইমেইল</th><th>অ্যাকশন</th></tr></thead><tbody id="tb-faculty"></tbody></table>
+      </div>
+    </div>
+
+    <!-- COURSES -->
+    <div class="sv" id="sv-courses">
+      <div class="tc">
+        <div class="th"><h3>📚 কোর্স তালিকা</h3><button class="btn btn-p" onclick="openModal('courses')">+ নতুন কোর্স</button></div>
+        <table><thead><tr><th>কোড</th><th>কোর্সের নাম</th><th>ক্রেডিট</th><th>বর্ষ</th><th>অ্যাকশন</th></tr></thead><tbody id="tb-courses"></tbody></table>
+      </div>
+    </div>
+
+    <!-- LABS -->
+    <div class="sv" id="sv-labs">
+      <div class="tc">
+        <div class="th"><h3>🔬 ল্যাবরেটরি</h3><button class="btn btn-p" onclick="openModal('labs')">+ নতুন ল্যাব</button></div>
+        <table><thead><tr><th>ছবি</th><th>ল্যাবের নাম</th><th>ধারণক্ষমতা</th><th>লিংক</th><th>অ্যাকশন</th></tr></thead><tbody id="tb-labs"></tbody></table>
+      </div>
+    </div>
+
+    <!-- RESEARCH -->
+    <div class="sv" id="sv-research">
+      <div class="tc">
+        <div class="th"><h3>🧬 গবেষণা ক্ষেত্র</h3><button class="btn btn-p" onclick="openModal('research_areas')">+ নতুন গবেষণা ক্ষেত্র</button></div>
+        <table><thead><tr><th>শিরোনাম</th><th>পরিচালক</th><th>লিংক</th><th>অ্যাকশন</th></tr></thead><tbody id="tb-research_areas"></tbody></table>
+      </div>
+    </div>
+
+    <!-- COLLABORATIONS -->
+    <div class="sv" id="sv-collaborations">
+      <div class="tc">
+        <div class="th"><h3>🌍 আন্তর্জাতিক সহযোগিতা</h3><button class="btn btn-p" onclick="openModal('collaborations')">+ নতুন সহযোগিতা</button></div>
+        <table><thead><tr><th>পতাকা</th><th>বিশ্ববিদ্যালয়</th><th>দেশ</th><th>গবেষণা ক্ষেত্র</th><th>স্ট্যাটাস</th><th>লিংক</th><th>অ্যাকশন</th></tr></thead><tbody id="tb-collaborations"></tbody></table>
+      </div>
+    </div>
+
+    <!-- BATCHES -->
+    <div class="sv" id="sv-batches">
+      <div class="tc">
+        <div class="th"><h3>🎓 ব্যাচ তালিকা</h3><button class="btn btn-p" onclick="openModal('batches')">+ নতুন ব্যাচ</button></div>
+        <table><thead><tr><th>বছর</th><th>প্রোগ্রাম</th><th>বর্তমান অবস্থান</th><th>শিক্ষার্থী</th><th>অ্যাকশন</th></tr></thead><tbody id="tb-batches"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ALUMNI -->
+    <div class="sv" id="sv-alumni">
+      <div class="tc">
+        <div class="th"><h3>🏆 অ্যালামনাই</h3><button class="btn btn-p" onclick="openModal('alumni')">+ নতুন অ্যালামনাই</button></div>
+        <table><thead><tr><th>ছবি</th><th>নাম</th><th>ব্যাচ</th><th>পদবি</th><th>প্রতিষ্ঠান</th><th>LinkedIn</th><th>অ্যাকশন</th></tr></thead><tbody id="tb-alumni"></tbody></table>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="sv" id="sv-users">
+      <div class="tc">
+        <div class="th"><h3>👥 ইউজার ম্যানেজমেন্ট</h3><button class="btn btn-p" onclick="openModal('users')">+ নতুন ইউজার</button></div>
+        <table><thead><tr><th>নাম</th><th>ইউজারনেম</th><th>রোল</th><th>ইমেইল</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="tb-users"></tbody></table>
+      </div>
+    </div>
+
+    <!-- CHANGE PASSWORD -->
+    <div class="sv" id="sv-changePwd">
+      <div class="tc" style="max-width:440px;">
+        <div class="th"><h3>🔑 পাসওয়ার্ড পরিবর্তন</h3></div>
+        <div style="padding:24px;">
+          <div id="pwdAlert" style="display:none;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;"></div>
+          <div class="fg"><label>পুরানো পাসওয়ার্ড</label><input type="password" id="old_pwd"/></div>
+          <div class="fg"><label>নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input type="password" id="new_pwd"/></div>
+          <div class="fg"><label>নতুন পাসওয়ার্ড নিশ্চিত করুন</label><input type="password" id="conf_pwd"/></div>
+          <button class="btn btn-p" onclick="changePwd()">🔐 পাসওয়ার্ড পরিবর্তন করুন</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="mh"><h3 id="modalTitle">—</h3><button class="xbtn" onclick="closeModal()">✕</button></div>
+    <div class="mb" id="modalBody"></div>
+    <div class="mf"><button class="btn btn-o" onclick="closeModal()">বাতিল</button><button class="btn btn-p" onclick="saveModal()">💾 সেভ করুন</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+let me = null, C = {}, curModal = null, editId = null, siteData = {};
+const SEC_TITLES = {dashboard:'ড্যাশবোর্ড',siteSettings:'সাইট সেটিংস',logos:'লোগো ও ব্র্যান্ড',notices:'নোটিশ',news:'সংবাদ',faculty:'ফ্যাকাল্টি',courses:'কোর্স সমূহ',labs:'ল্যাবরেটরি',research:'গবেষণা ক্ষেত্র',collaborations:'আন্তর্জাতিক সহযোগিতা',batches:'ব্যাচ',alumni:'অ্যালামনাই',users:'ইউজার ম্যানেজ',changePwd:'পাসওয়ার্ড বদলান'};
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+async function init() {
+  me = await fetch('/api/auth/me').then(r=>r.json()).catch(()=>null);
+  if (!me) { window.location='/admin/login'; return; }
+  document.getElementById('sbName').textContent = me.name;
+  document.getElementById('sbRole').textContent = me.role==='superadmin'?'⭐ Super Admin':me.role==='admin'?'🛡 Admin':'✏️ Editor';
+  if (me.role==='superadmin') document.getElementById('usersNav').style.display='flex';
+  document.querySelectorAll('.ni[data-sec]').forEach(el => el.addEventListener('click', () => nav(el.dataset.sec)));
+  await loadAll();
+  renderDash(); fillSiteForm();
+}
+
+async function loadAll() { C = await fetch('/api/content').then(r=>r.json()); siteData = C.site||{}; }
+
+// ══════════════════════════════════════════
+//  NAV
+// ══════════════════════════════════════════
+function nav(sec) {
+  document.querySelectorAll('.sv').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  const sv = document.getElementById('sv-'+sec);
+  if (sv) sv.classList.add('active');
+  const ni = document.querySelector(`.ni[data-sec="${sec}"]`);
+  if (ni) ni.classList.add('active');
+  document.getElementById('topTitle').textContent = SEC_TITLES[sec]||sec;
+  if (sec==='dashboard') renderDash();
+  else if (sec==='siteSettings') fillSiteForm();
+  else if (sec==='logos') fillLogoPreviews();
+  else if (sec==='users') renderUsers();
+  else renderTable(sec);
+}
+
+// ══════════════════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════════════════
+function renderDash() {
+  const s = siteData;
+  document.getElementById('dashStats').innerHTML = `
+    <div class="sc"><div class="num">${C.notices?.length||0}</div><div class="lbl">📌 নোটিশ</div></div>
+    <div class="sc"><div class="num">${C.news?.length||0}</div><div class="lbl">📰 সংবাদ</div></div>
+    <div class="sc"><div class="num">${C.faculty?.length||0}</div><div class="lbl">👩‍🏫 শিক্ষক</div></div>
+    <div class="sc"><div class="num">${s.total_students||0}</div><div class="lbl">🎓 শিক্ষার্থী</div></div>`;
+  document.getElementById('dashN').innerHTML = (C.notices||[]).slice(0,5).map(n=>`<div style="padding:8px 0;border-bottom:1px solid #F1F5F9;"><strong>${n.title}</strong><div style="font-size:11px;color:#94A3B8;">${n.date||''}</div></div>`).join('')||'কোনো নোটিশ নেই';
+  document.getElementById('dashNw').innerHTML = (C.news||[]).slice(0,5).map(n=>`<div style="padding:8px 0;border-bottom:1px solid #F1F5F9;"><span class="bdg bdg-t">${n.category}</span><br/><strong style="font-size:12px;">${n.title}</strong></div>`).join('')||'কোনো সংবাদ নেই';
+}
+
+// ══════════════════════════════════════════
+//  TABLE RENDERS
+// ══════════════════════════════════════════
+const secKey = {notices:'notices',news:'news',faculty:'faculty',courses:'courses',labs:'labs',research:'research_areas',collaborations:'collaborations',batches:'batches',alumni:'alumni'};
+
+function renderTable(sec) {
+  const key = secKey[sec]||sec;
+  const rows = C[key]||[];
+  const tb = document.getElementById('tb-'+key);
+  if (!tb) return;
+  if (!rows.length) { tb.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:32px;color:#94A3B8;">কোনো তথ্য নেই</td></tr>`; return; }
+  tb.innerHTML = rows.map(r => rowHTML(key, r)).join('');
+}
+
+function rowHTML(key, r) {
+  const ea = `<button class="btn btn-e" onclick="editItem('${key}',${r.id})">✏️</button> <button class="btn btn-d" onclick="del('${key}',${r.id})">🗑</button>`;
+  const av = r.photo ? `<div class="av-sm"><img src="${r.photo}"/></div>` : `<div class="av-sm">${(r.name||'?')[0].toUpperCase()}</div>`;
+  const imgCell = r.image ? `<img src="${r.image}" style="height:32px;width:48px;object-fit:cover;border-radius:4px;">` : '—';
+  if (key==='notices') return `<tr><td>${r.title}</td><td>${r.date||''}</td><td><span class="bdg ${r.priority==='urgent'?'bdg-r':r.priority==='new'?'bdg-t':'bdg-gr'}">${r.priority||'normal'}</span></td><td>${r.link?`<a href="${r.link}" target="_blank" style="color:var(--t);font-size:11px;">🔗 লিংক</a>`:'—'}</td><td>${ea}</td></tr>`;
+  if (key==='news') return `<tr><td>${r.title}</td><td>${r.date||''}</td><td><span class="bdg bdg-t">${r.category||''}</span></td><td>${imgCell}</td><td>${ea}</td></tr>`;
+  if (key==='faculty') return `<tr><td>${av}</td><td><strong>${r.name}</strong>${r.name_bn?`<br/><span style="font-size:11px;color:#94A3B8;">${r.name_bn}</span>`:''}</td><td><span class="bdg bdg-gr">${r.designation||''}</span></td><td style="font-size:12px;">${r.specialty||''}</td><td style="font-size:12px;">${r.email||''}</td><td>${ea}</td></tr>`;
+  if (key==='courses') return `<tr><td><code style="background:var(--tp);padding:2px 8px;border-radius:4px;font-size:11px;color:#0284C7;">${r.code}</code></td><td>${r.name}</td><td>${r.credits}</td><td>${r.year||''}</td><td>${ea}</td></tr>`;
+  if (key==='labs') return `<tr><td>${r.image?`<img src="${r.image}" style="height:32px;width:48px;object-fit:cover;border-radius:4px;">`:'—'}</td><td><strong>${r.name}</strong></td><td>${r.capacity||'—'}</td><td>${r.link?`<a href="${r.link}" target="_blank" style="color:var(--t);font-size:11px;">🔗</a>`:'—'}</td><td>${ea}</td></tr>`;
+  if (key==='research_areas') return `<tr><td><strong>${r.title}</strong></td><td style="font-size:12px;">${r.lead_faculty||'—'}</td><td>${r.link?`<a href="${r.link}" target="_blank" style="color:var(--t);font-size:11px;">🔗</a>`:'—'}</td><td>${ea}</td></tr>`;
+  if (key==='collaborations') return `<tr><td style="font-size:22px;">${r.flag||'🌍'}</td><td><strong>${r.name}</strong></td><td>${r.country||''}</td><td style="font-size:12px;">${r.area||''}</td><td><span class="bdg ${r.status==='Active'?'bdg-gn':r.status==='MOU'?'bdg-g':'bdg-gr'}">${r.status||''}</span></td><td>${r.link?`<a href="${r.link}" target="_blank" style="color:var(--t);font-size:11px;">🔗</a>`:'—'}</td><td>${ea}</td></tr>`;
+  if (key==='batches') return `<tr><td><strong>${r.year}</strong></td><td><span class="bdg bdg-t">${r.program||''}</span></td><td>${r.current||''}</td><td><strong>${r.count||0}</strong> জন</td><td>${ea}</td></tr>`;
+  if (key==='alumni') return `<tr><td>${av}</td><td><strong>${r.name}</strong></td><td>${r.batch||''}</td><td>${r.position||''}</td><td>${r.organization||''}</td><td>${r.linkedin?`<a href="${r.linkedin}" target="_blank" style="color:var(--t);font-size:11px;">LinkedIn</a>`:'—'}</td><td>${ea}</td></tr>`;
+  return `<tr><td>${JSON.stringify(r)}</td></tr>`;
+}
+
+async function renderUsers() {
+  const users = await fetch('/api/users').then(r=>r.json()).catch(()=>[]);
+  const tb = document.getElementById('tb-users');
+  if (!tb) return;
+  tb.innerHTML = users.map(u => `<tr><td><strong>${u.name}</strong></td><td><code style="background:var(--g100);padding:2px 8px;border-radius:4px;font-size:11px;">${u.username}</code></td><td><span class="bdg ${u.role==='superadmin'?'bdg-g':u.role==='admin'?'bdg-t':'bdg-gr'}">${u.role}</span></td><td style="font-size:12px;">${u.email||''}</td><td><span class="bdg ${u.active!==false?'bdg-gn':'bdg-r'}">${u.active!==false?'সক্রিয়':'নিষ্ক্রিয়'}</span></td><td><button class="btn btn-e" onclick="editUser(${u.id})">✏️ এডিট</button> <button class="btn btn-d" onclick="delUser(${u.id})">🗑</button></td></tr>`).join('');
+}
+
+// ══════════════════════════════════════════
+//  MODAL FORMS
+// ══════════════════════════════════════════
+const FORMS = {
+  notices: d=>`
+    <div class="fg"><label>শিরোনাম *</label><input id="f_title" value="${esc(d.title)}"/></div>
+    <div class="fr">
+      <div class="fg"><label>তারিখ</label><input type="date" id="f_date" value="${d.date||today()}"/></div>
+      <div class="fg"><label>অগ্রাধিকার</label><select id="f_priority"><option value="normal" ${d.priority==='normal'?'selected':''}>সাধারণ</option><option value="new" ${d.priority==='new'?'selected':''}>নতুন</option><option value="urgent" ${d.priority==='urgent'?'selected':''}>জরুরি</option></select></div>
+    </div>
+    <div class="fg"><label>বিস্তারিত বিবরণ</label><textarea id="f_body">${esc(d.body)}</textarea></div>
+    <div class="fr">
+      <div class="fg"><label>লিংক URL (ঐচ্ছিক)</label><input id="f_link" value="${esc(d.link)}" placeholder="https://..."/></div>
+      <div class="fg"><label>লিংক বাটন লেখা</label><input id="f_link_text" value="${esc(d.link_text)}" placeholder="ফর্ম ডাউনলোড করুন"/></div>
+    </div>`,
+
+  news: d=>`
+    <div class="fg"><label>শিরোনাম *</label><input id="f_title" value="${esc(d.title)}"/></div>
+    <div class="fr">
+      <div class="fg"><label>তারিখ</label><input type="date" id="f_date" value="${d.date||today()}"/></div>
+      <div class="fg"><label>ক্যাটাগরি</label><select id="f_category">${['Research','Achievement','Event','Collaboration','General'].map(c=>`<option ${d.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+    </div>
+    <div class="fg"><label>সংক্ষিপ্ত বিবরণ (সাইটে দেখাবে)</label><textarea id="f_summary">${esc(d.summary)}</textarea></div>
+    <div class="fg"><label>পূর্ণ বিবরণ (ঐচ্ছিক)</label><textarea id="f_body">${esc(d.body)}</textarea></div>
+    <div class="fg"><label>ছবি আপলোড</label><div class="upzone" onclick="document.getElementById('newsImg').click()"><input type="file" id="newsImg" accept="image/*" onchange="uploadField(this,'f_image','newsImgPrev')"/><div class="icon">📷</div><div class="txt">ছবি যোগ করুন</div><div class="sub">JPG, PNG, WebP (সর্বোচ্চ ৮MB)</div></div><div id="newsImgPrev">${d.image?`<img src="${d.image}" class="prev-img">`:''}</div><input type="hidden" id="f_image" value="${esc(d.image)}"/></div>
+    <div class="fr">
+      <div class="fg"><label>লিংক URL</label><input id="f_link" value="${esc(d.link)}" placeholder="https://..."/></div>
+      <div class="fg"><label>লিংক বাটন লেখা</label><input id="f_link_text" value="${esc(d.link_text)}" placeholder="বিস্তারিত পড়ুন"/></div>
+    </div>`,
+
+  faculty: d=>`
+    <div class="fr">
+      <div class="fg"><label>পূর্ণ নাম (EN) *</label><input id="f_name" value="${esc(d.name)}" placeholder="Prof. Dr. ..."/></div>
+      <div class="fg"><label>পূর্ণ নাম (BN)</label><input id="f_name_bn" value="${esc(d.name_bn)}" placeholder="অধ্যাপক ড. ..."/></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>পদবি *</label><select id="f_designation">${['Chairman','Professor','Associate Professor','Assistant Professor','Lecturer','Lab Instructor','Adjunct Faculty'].map(x=>`<option ${d.designation===x?'selected':''}>${x}</option>`).join('')}</select></div>
+      <div class="fg"><label>বিশেষজ্ঞতা</label><input id="f_specialty" value="${esc(d.specialty)}"/></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>ইমেইল</label><input type="email" id="f_email" value="${esc(d.email)}"/></div>
+      <div class="fg"><label>ফোন</label><input id="f_phone" value="${esc(d.phone)}"/></div>
+    </div>
+    <div class="fg"><label>পরিচিতি (Bio)</label><textarea id="f_bio" rows="4">${esc(d.bio)}</textarea></div>
+    <div class="fr">
+      <div class="fg"><label>প্রকাশনা সংখ্যা</label><input type="number" id="f_publications" value="${d.publications||0}"/></div>
+      <div class="fg"><label>প্রজেক্ট</label><input type="number" id="f_projects" value="${d.projects||0}"/></div>
+      <div class="fg"><label>সাইটেশন</label><input type="number" id="f_citations" value="${d.citations||0}"/></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Google Scholar URL</label><input id="f_scholar_url" value="${esc(d.scholar_url)}" placeholder="https://scholar.google.com/..."/></div>
+      <div class="fg"><label>ResearchGate URL</label><input id="f_researchgate_url" value="${esc(d.researchgate_url)}" placeholder="https://researchgate.net/..."/></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>LinkedIn URL</label><input id="f_linkedin_url" value="${esc(d.linkedin_url)}" placeholder="https://linkedin.com/in/..."/></div>
+      <div class="fg"><label>Personal Website</label><input id="f_personal_website" value="${esc(d.personal_website)}" placeholder="https://..."/></div>
+    </div>
+    <div class="fg"><label>CV Download লিংক</label><input id="f_cv_link" value="${esc(d.cv_link)}" placeholder="Google Drive বা যেকোনো লিংক"/></div>
+    <div class="fg"><label>প্রোফাইল ছবি আপলোড</label><div class="upzone" onclick="document.getElementById('facImg').click()" style="display:flex;align-items:center;gap:16px;padding:16px;text-align:left;"><input type="file" id="facImg" accept="image/*" onchange="uploadField(this,'f_photo','facImgPrev')"/><div id="facImgPrev">${d.photo?`<img src="${d.photo}" class="prev-av">`:`<div style="width:60px;height:60px;border-radius:50%;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:24px;">👤</div>`}</div><div><div style="font-weight:600;font-size:13px;">ছবি আপলোড করুন</div><div style="font-size:11px;color:#94A3B8;margin-top:3px;">JPG, PNG (সর্বোচ্চ ৮MB)</div></div></div><input type="hidden" id="f_photo" value="${esc(d.photo)}"/></div>
+    <div class="fg"><label>ক্রম (ছোট = উপরে)</label><input type="number" id="f_order" value="${d.order||99}"/><div class="hint">১ = সবার উপরে, চেয়ারম্যানকে ১ দিন।</div></div>`,
+
+  courses: d=>`
+    <div class="fr">
+      <div class="fg"><label>কোর্স কোড *</label><input id="f_code" value="${esc(d.code)}" placeholder="BME 301"/></div>
+      <div class="fg"><label>ক্রেডিট</label><input type="number" id="f_credits" value="${d.credits||3}"/></div>
+    </div>
+    <div class="fg"><label>কোর্সের নাম *</label><input id="f_name" value="${esc(d.name)}"/></div>
+    <div class="fr">
+      <div class="fg"><label>বর্ষ</label><select id="f_year">${['1st Year','2nd Year','3rd Year','4th Year','MSc'].map(x=>`<option ${d.year===x?'selected':''}>${x}</option>`).join('')}</select></div>
+      <div class="fg"><label>সেমিস্টার</label><select id="f_semester">${['Odd','Even'].map(x=>`<option ${d.semester===x?'selected':''}>${x}</option>`).join('')}</select></div>
+    </div>
+    <div class="fg"><label>বিবরণ</label><textarea id="f_description">${esc(d.description)}</textarea></div>`,
+
+  labs: d=>`
+    <div class="fg"><label>ল্যাবের নাম *</label><input id="f_name" value="${esc(d.name)}"/></div>
+    <div class="fg"><label>বিবরণ</label><textarea id="f_description">${esc(d.description)}</textarea></div>
+    <div class="fg"><label>যন্ত্রপাতি তালিকা</label><textarea id="f_equipment">${esc(d.equipment)}</textarea></div>
+    <div class="fr">
+      <div class="fg"><label>ধারণক্ষমতা</label><input id="f_capacity" value="${esc(d.capacity)}" placeholder="30 students"/></div>
+      <div class="fg"><label>ল্যাব ওয়েবপেজ লিংক</label><input id="f_link" value="${esc(d.link)}" placeholder="https://..."/></div>
+    </div>
+    <div class="fg"><label>ল্যাবের ছবি আপলোড</label><div class="upzone" onclick="document.getElementById('labImg').click()"><input type="file" id="labImg" accept="image/*" onchange="uploadField(this,'f_image','labImgPrev')"/><div class="icon">🔬</div><div class="txt">ছবি আপলোড করুন</div></div><div id="labImgPrev">${d.image?`<img src="${d.image}" class="prev-img">`:''}</div><input type="hidden" id="f_image" value="${esc(d.image)}"/></div>`,
+
+  research_areas: d=>`
+    <div class="fg"><label>গবেষণা ক্ষেত্রের শিরোনাম *</label><input id="f_title" value="${esc(d.title)}"/></div>
+    <div class="fg"><label>বিবরণ</label><textarea id="f_description" rows="4">${esc(d.description)}</textarea></div>
+    <div class="fg"><label>Tags (কমা দিয়ে আলাদা করুন)</label><input id="f_tags" value="${esc(d.tags)}" placeholder="Deep Learning, EEG, MRI"/></div>
+    <div class="fr">
+      <div class="fg"><label>প্রধান গবেষক</label><input id="f_lead_faculty" value="${esc(d.lead_faculty)}"/></div>
+      <div class="fg"><label>গবেষণা পেজ লিংক</label><input id="f_link" value="${esc(d.link)}" placeholder="https://..."/></div>
+    </div>
+    <div class="fg"><label>ছবি আপলোড</label><div class="upzone" onclick="document.getElementById('resImg').click()"><input type="file" id="resImg" accept="image/*" onchange="uploadField(this,'f_image','resImgPrev')"/><div class="icon">🧬</div><div class="txt">ছবি আপলোড করুন</div></div><div id="resImgPrev">${d.image?`<img src="${d.image}" class="prev-img">`:''}</div><input type="hidden" id="f_image" value="${esc(d.image)}"/></div>`,
+
+  collaborations: d=>`
+    <div class="fr">
+      <div class="fg"><label>বিশ্ববিদ্যালয়ের নাম *</label><input id="f_name" value="${esc(d.name)}"/></div>
+      <div class="fg"><label>দেশ</label><input id="f_country" value="${esc(d.country)}"/></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>পতাকা ইমোজি</label><input id="f_flag" value="${esc(d.flag)}" placeholder="🇧🇩"/></div>
+      <div class="fg"><label>স্ট্যাটাস</label><select id="f_status"><option ${d.status==='Active'?'selected':''}>Active</option><option ${d.status==='MOU'?'selected':''}>MOU</option><option ${d.status==='Completed'?'selected':''}>Completed</option></select></div>
+    </div>
+    <div class="fg"><label>গবেষণা ক্ষেত্র</label><input id="f_area" value="${esc(d.area)}"/></div>
+    <div class="fr">
+      <div class="fg"><label>সহযোগিতা শুরুর বছর</label><input id="f_since" value="${esc(d.since)}" placeholder="2020"/></div>
+      <div class="fg"><label>বিশ্ববিদ্যালয়ের ওয়েবসাইট লিংক</label><input id="f_link" value="${esc(d.link)}" placeholder="https://..."/></div>
+    </div>
+    <div class="fg"><label>বিস্তারিত</label><textarea id="f_details">${esc(d.details)}</textarea></div>`,
+
+  batches: d=>`
+    <div class="fr">
+      <div class="fg"><label>ব্যাচ বছর *</label><input id="f_year" value="${esc(d.year)}" placeholder="2024"/></div>
+      <div class="fg"><label>প্রোগ্রাম</label><select id="f_program"><option ${d.program==='BSc BME'?'selected':''}>BSc BME</option><option ${d.program==='MSc BME'?'selected':''}>MSc BME</option></select></div>
+    </div>
+    <div class="fg"><label>বর্তমান অবস্থান</label><input id="f_current" value="${esc(d.current)}" placeholder="3rd Year (Odd Semester)"/></div>
+    <div class="fg"><label>বিবরণ</label><input id="f_description" value="${esc(d.description)}"/></div>
+    <div class="fg"><label>শিক্ষার্থী সংখ্যা</label><input type="number" id="f_count" value="${d.count||0}"/></div>`,
+
+  alumni: d=>`
+    <div class="fr">
+      <div class="fg"><label>পূর্ণ নাম *</label><input id="f_name" value="${esc(d.name)}"/></div>
+      <div class="fg"><label>ব্যাচ বছর</label><input id="f_batch" value="${esc(d.batch)}" placeholder="2018"/></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>বর্তমান পদবি</label><input id="f_position" value="${esc(d.position)}"/></div>
+      <div class="fg"><label>প্রতিষ্ঠান</label><input id="f_organization" value="${esc(d.organization)}"/></div>
+    </div>
+    <div class="fg"><label>দেশ</label><input id="f_country" value="${esc(d.country)}"/></div>
+    <div class="fg"><label>LinkedIn প্রোফাইল লিংক</label><input id="f_linkedin" value="${esc(d.linkedin)}" placeholder="https://linkedin.com/in/..."/></div>
+    <div class="fg"><label>ছবি আপলোড</label><div class="upzone" onclick="document.getElementById('alImg').click()"><input type="file" id="alImg" accept="image/*" onchange="uploadField(this,'f_photo','alImgPrev')"/><div class="icon">🎓</div><div class="txt">ছবি আপলোড করুন</div></div><div id="alImgPrev">${d.photo?`<img src="${d.photo}" class="prev-img">`:''}</div><input type="hidden" id="f_photo" value="${esc(d.photo)}"/></div>`,
+
+  users: d=>`
+    <div class="fr">
+      <div class="fg"><label>পূর্ণ নাম *</label><input id="f_name" value="${esc(d.name)}"/></div>
+      <div class="fg"><label>ইউজারনেম * ${d.id?'(পরিবর্তন করা যাবে না)':''}</label><input id="f_username" value="${esc(d.username)}" ${d.id?'readonly style="opacity:.6"':''}/></div>
+    </div>
+    <div class="fg"><label>পাসওয়ার্ড ${d.id?'(খালি রাখলে পরিবর্তন হবে না)':'*'}</label><input type="password" id="f_password" placeholder="কমপক্ষে ৬ অক্ষর"/></div>
+    <div class="fr">
+      <div class="fg"><label>রোল</label><select id="f_role"><option value="editor" ${d.role==='editor'?'selected':''}>Editor (নোটিশ/নিউজ)</option><option value="admin" ${d.role==='admin'?'selected':''}>Admin (সব কন্টেন্ট)</option><option value="superadmin" ${d.role==='superadmin'?'selected':''}>Super Admin (সব + ইউজার)</option></select></div>
+      <div class="fg"><label>স্ট্যাটাস</label><select id="f_active"><option value="true" ${d.active!==false?'selected':''}>সক্রিয়</option><option value="false" ${d.active===false?'selected':''}>নিষ্ক্রিয়</option></select></div>
+    </div>
+    <div class="fg"><label>ইমেইল</label><input type="email" id="f_email" value="${esc(d.email)}"/></div>`,
+};
+
+// ══════════════════════════════════════════
+//  MODAL OPEN / CLOSE / SAVE
+// ══════════════════════════════════════════
+const SEC_API = {notices:'notices',news:'news',faculty:'faculty',courses:'courses',labs:'labs',research_areas:'research_areas',collaborations:'collaborations',batches:'batches',alumni:'alumni'};
+
+function openModal(key, data={}) {
+  curModal = key; editId = data.id||null;
+  const labels = {notices:'নোটিশ',news:'সংবাদ',faculty:'ফ্যাকাল্টি সদস্য',courses:'কোর্স',labs:'ল্যাব',research_areas:'গবেষণা ক্ষেত্র',collaborations:'সহযোগিতা',batches:'ব্যাচ',alumni:'অ্যালামনাই',users:'ইউজার'};
+  document.getElementById('modalTitle').textContent = (editId?'এডিট করুন: ':'নতুন যোগ করুন: ') + (labels[key]||key);
+  document.getElementById('modalBody').innerHTML = (FORMS[key]||(() => '<p>এই সেকশনের ফর্ম নেই।</p>'))(data);
+  document.getElementById('modalBg').classList.add('open');
+}
+function closeModal() { document.getElementById('modalBg').classList.remove('open'); curModal=null; editId=null; }
+
+function gatherForm(key) {
+  const g = id => document.getElementById(id)?.value?.trim()||'';
+  const n = id => parseInt(document.getElementById(id)?.value)||0;
+  const maps = {
+    notices:   ()=>({title:g('f_title'),date:g('f_date'),priority:g('f_priority'),body:g('f_body'),link:g('f_link'),link_text:g('f_link_text')}),
+    news:      ()=>({title:g('f_title'),date:g('f_date'),category:g('f_category'),summary:g('f_summary'),body:g('f_body'),image:g('f_image'),link:g('f_link'),link_text:g('f_link_text')}),
+    faculty:   ()=>({name:g('f_name'),name_bn:g('f_name_bn'),designation:g('f_designation'),specialty:g('f_specialty'),email:g('f_email'),phone:g('f_phone'),bio:g('f_bio'),publications:n('f_publications'),projects:n('f_projects'),citations:n('f_citations'),scholar_url:g('f_scholar_url'),researchgate_url:g('f_researchgate_url'),linkedin_url:g('f_linkedin_url'),personal_website:g('f_personal_website'),cv_link:g('f_cv_link'),photo:g('f_photo'),order:n('f_order')}),
+    courses:   ()=>({code:g('f_code'),name:g('f_name'),credits:n('f_credits'),year:g('f_year'),semester:g('f_semester'),description:g('f_description')}),
+    labs:      ()=>({name:g('f_name'),description:g('f_description'),equipment:g('f_equipment'),capacity:g('f_capacity'),image:g('f_image'),link:g('f_link')}),
+    research_areas:()=>({title:g('f_title'),description:g('f_description'),tags:g('f_tags'),lead_faculty:g('f_lead_faculty'),image:g('f_image'),link:g('f_link')}),
+    collaborations:()=>({name:g('f_name'),country:g('f_country'),flag:g('f_flag'),status:g('f_status'),area:g('f_area'),since:g('f_since'),link:g('f_link'),details:g('f_details')}),
+    batches:   ()=>({year:g('f_year'),program:g('f_program'),current:g('f_current'),description:g('f_description'),count:n('f_count')}),
+    alumni:    ()=>({name:g('f_name'),batch:g('f_batch'),position:g('f_position'),organization:g('f_organization'),country:g('f_country'),linkedin:g('f_linkedin'),photo:g('f_photo')}),
+    users:     ()=>({name:g('f_name'),username:g('f_username'),password:g('f_password'),role:g('f_role'),email:g('f_email'),active:document.getElementById('f_active')?.value==='true'}),
+  };
+  return (maps[key]||(() => ({})))();
+}
+
+async function saveModal() {
+  const data = gatherForm(curModal);
+  const isUser = curModal === 'users';
+  const url = editId ? `/api/${isUser?'users':curModal}/${editId}` : `/api/${isUser?'users':curModal}`;
+  const method = editId ? 'PUT' : 'POST';
+  const res = await fetch(url, {method, headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+  const result = await res.json();
+  if (result.ok || result.item) {
+    toast('✅ সফলভাবে সেভ হয়েছে!', 'ok');
+    closeModal();
+    await loadAll();
+    if (isUser) renderUsers();
+    else { renderTable(curModal); if(curModal==='research_areas') renderTable('research'); }
+  } else toast('❌ ' + (result.msg||result.error||'এরর হয়েছে'), 'err');
+}
+
+// ══════════════════════════════════════════
+//  EDIT / DELETE
+// ══════════════════════════════════════════
+function editItem(key, id) {
+  const item = (C[key]||[]).find(x=>x.id===id);
+  if (item) openModal(key, item);
+}
+async function editUser(id) {
+  const users = await fetch('/api/users').then(r=>r.json());
+  const u = users.find(x=>x.id===id);
+  if (u) openModal('users', {...u, password:''});
+}
+async function del(key, id) {
+  if (!confirm('মুছে ফেলবেন?')) return;
+  const r = await fetch(`/api/${key}/${id}`, {method:'DELETE'}).then(r=>r.json());
+  if (r.ok) { toast('🗑 মুছে ফেলা হয়েছে','ok'); await loadAll(); renderTable(key==='research_areas'?'research':key); }
+  else toast('❌ ' + r.msg, 'err');
+}
+async function delUser(id) {
+  if (!confirm('ইউজার মুছে ফেলবেন?')) return;
+  const r = await fetch(`/api/users/${id}`, {method:'DELETE'}).then(r=>r.json());
+  if (r.ok) { toast('🗑 ইউজার মুছে ফেলা হয়েছে','ok'); renderUsers(); }
+  else toast('❌ ' + r.msg, 'err');
+}
+
+// ══════════════════════════════════════════
+//  SITE SETTINGS FORM
+// ══════════════════════════════════════════
+function fillSiteForm() {
+  const s = siteData;
+  ['university_name','university_name_bn','department_name','department_name_bn','department_short','established','total_students','total_faculty','intl_collaborations','intl_students','footer_text','hero_headline','hero_subtext','hero_btn1_text','hero_btn1_link','hero_btn2_text','hero_btn2_link','about_title','about_text','about_vision','about_mission','phone','email','address','office_hours','map_link','facebook_link','linkedin_link','youtube_link'].forEach(k => {
+    const el = document.getElementById('s_'+k);
+    if (el && s[k] !== undefined) el.value = s[k];
+  });
+}
+async function saveSite() {
+  const g = id => document.getElementById(id)?.value ?? '';
+  const n = id => parseInt(document.getElementById(id)?.value)||0;
+  const data = {
+    university_name:g('s_university_name'),university_name_bn:g('s_university_name_bn'),
+    department_name:g('s_department_name'),department_name_bn:g('s_department_name_bn'),
+    department_short:g('s_department_short'),established:g('s_established'),
+    total_students:n('s_total_students'),total_faculty:n('s_total_faculty'),
+    intl_collaborations:n('s_intl_collaborations'),intl_students:n('s_intl_students'),
+    footer_text:g('s_footer_text'),
+    hero_headline:g('s_hero_headline'),hero_subtext:g('s_hero_subtext'),
+    hero_btn1_text:g('s_hero_btn1_text'),hero_btn1_link:g('s_hero_btn1_link'),
+    hero_btn2_text:g('s_hero_btn2_text'),hero_btn2_link:g('s_hero_btn2_link'),
+    about_title:g('s_about_title'),about_text:g('s_about_text'),
+    about_vision:g('s_about_vision'),about_mission:g('s_about_mission'),
+    phone:g('s_phone'),email:g('s_email'),address:g('s_address'),
+    office_hours:g('s_office_hours'),map_link:g('s_map_link'),
+    facebook_link:g('s_facebook_link'),linkedin_link:g('s_linkedin_link'),youtube_link:g('s_youtube_link'),
+    // preserve logos
+    university_logo:siteData.university_logo||'',department_logo:siteData.department_logo||'',
+  };
+  const r = await fetch('/api/site',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(r=>r.json());
+  if (r.ok) { toast('✅ সাইট সেটিংস সেভ হয়েছে!','ok'); await loadAll(); siteData = C.site||{}; }
+  else toast('❌ এরর হয়েছে','err');
+}
+
+// ══════════════════════════════════════════
+//  LOGO UPLOAD
+// ══════════════════════════════════════════
+function fillLogoPreviews() {
+  const s = siteData;
+  const up = document.getElementById('univLogoPreview');
+  const dp = document.getElementById('deptLogoPreview');
+  if (up) up.innerHTML = s.university_logo ? `<img src="${s.university_logo}" style="max-height:80px;border-radius:8px;"><br/><button class="btn btn-d" style="margin-top:8px;font-size:11px;" onclick="clearLogo('university_logo','univLogoPreview')">🗑 সরিয়ে দিন</button>` : '<p style="font-size:12px;color:#94A3B8;">কোনো লোগো নেই</p>';
+  if (dp) dp.innerHTML = s.department_logo ? `<img src="${s.department_logo}" style="max-height:80px;border-radius:8px;"><br/><button class="btn btn-d" style="margin-top:8px;font-size:11px;" onclick="clearLogo('department_logo','deptLogoPreview')">🗑 সরিয়ে দিন</button>` : '<p style="font-size:12px;color:#94A3B8;">কোনো লোগো নেই</p>';
+}
+async function uploadLogo(input, field, previewId) {
+  const file = input.files[0]; if (!file) return;
+  const fd = new FormData(); fd.append('file', file);
+  const r = await fetch('/api/upload',{method:'POST',body:fd}).then(r=>r.json());
+  if (r.ok) {
+    siteData[field] = r.url;
+    const updated = {...siteData, [field]: r.url};
+    await fetch('/api/site',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(updated)}).then(r=>r.json());
+    await loadAll(); siteData = C.site||{};
+    fillLogoPreviews();
+    toast('✅ লোগো আপলোড হয়েছে!','ok');
+  } else toast('❌ আপলোড ব্যর্থ','err');
+}
+async function clearLogo(field, previewId) {
+  siteData[field] = '';
+  await fetch('/api/site',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(siteData)}).then(r=>r.json());
+  await loadAll(); siteData = C.site||{};
+  fillLogoPreviews();
+  toast('✅ লোগো সরিয়ে দেওয়া হয়েছে','ok');
+}
+
+// ══════════════════════════════════════════
+//  IMAGE UPLOAD (in modal)
+// ══════════════════════════════════════════
+async function uploadField(input, targetId, previewId) {
+  const file = input.files[0]; if (!file) return;
+  const fd = new FormData(); fd.append('file', file);
+  toast('⏳ আপলোড হচ্ছে...','');
+  const r = await fetch('/api/upload',{method:'POST',body:fd}).then(r=>r.json());
+  if (r.ok) {
+    document.getElementById(targetId).value = r.url;
+    const prev = document.getElementById(previewId);
+    if (prev) prev.innerHTML = `<img src="${r.url}" class="prev-img">`;
+    toast('✅ ছবি আপলোড হয়েছে!','ok');
+  } else toast('❌ আপলোড ব্যর্থ','err');
+}
+
+// ══════════════════════════════════════════
+//  PASSWORD CHANGE
+// ══════════════════════════════════════════
+async function changePwd() {
+  const a = document.getElementById('pwdAlert');
+  const op = document.getElementById('old_pwd').value;
+  const np = document.getElementById('new_pwd').value;
+  const cp = document.getElementById('conf_pwd').value;
+  if (np !== cp) { a.style.display='block'; a.style.background='#FEF2F2'; a.style.color='#991B1B'; a.textContent='❌ নতুন পাসওয়ার্ড মিলছে না।'; return; }
+  const r = await fetch('/api/auth/change-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({old_password:op,new_password:np})}).then(r=>r.json());
+  a.style.display='block';
+  if (r.ok) { a.style.background='#DCFCE7'; a.style.color='#166534'; a.textContent='✅ পাসওয়ার্ড পরিবর্তন হয়েছে!'; document.getElementById('old_pwd').value=''; document.getElementById('new_pwd').value=''; document.getElementById('conf_pwd').value=''; }
+  else { a.style.background='#FEF2F2'; a.style.color='#991B1B'; a.textContent='❌ ' + r.msg; }
+}
+
+// ══════════════════════════════════════════
+//  LOGOUT
+// ══════════════════════════════════════════
+async function logout(e) {
+  e.preventDefault();
+  await fetch('/api/auth/logout',{method:'POST'});
+  window.location = '/admin/login';
+}
+
+// ══════════════════════════════════════════
+//  TABS
+// ══════════════════════════════════════════
+function switchTab(btn, id) {
+  btn.closest('.cnt, .sv, [style]').querySelectorAll('[id^=tab-]').forEach(t=>t.style.display='none');
+  btn.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).style.display='block';
+  btn.classList.add('active');
+}
+
+// ══════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════
+function esc(s='') { return (s||'').toString().replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function today() { return new Date().toISOString().split('T')[0]; }
+function toast(msg, type='ok') {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast show '+(type==='ok'?'ok':type==='err'?'err':'');
+  setTimeout(()=>t.className='toast',3000);
+}
+document.getElementById('modalBg').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+init();
+</script>
+</body>
+</html>

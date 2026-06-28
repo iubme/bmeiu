@@ -1,0 +1,30 @@
+# ═══════════════════════════════════════════════════════
+#  IU-BME ইউজার লিস্ট
+#  পাসওয়ার্ড PLAIN: দিয়ে শুরু করলে সার্ভার নিজে hash করবে।
+#  role: superadmin | admin | editor
+# ═══════════════════════════════════════════════════════
+
+users:
+  - id: 1
+    name: "Chairman (Super Admin)"
+    username: "chairman"
+    password: "PLAIN:chairman@BME2024"
+    role: "superadmin"
+    email: "rafiqul@iu.ac.bd"
+    active: true
+
+  - id: 2
+    name: "Department Admin"
+    username: "admin"
+    password: "PLAIN:admin@BME2024"
+    role: "admin"
+    email: "bme@iu.ac.bd"
+    active: true
+
+  - id: 3
+    name: "Content Editor"
+    username: "editor"
+    password: "PLAIN:editor@IU2024"
+    role: "editor"
+    email: "editor@iu.ac.bd"
+    active: true

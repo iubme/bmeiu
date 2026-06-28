@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title id="pageTitle">Department of Biomedical Engineering — Islamic University Bangladesh</title>
+<meta name="description" content="Department of Biomedical Engineering (BME), Faculty of Engineering and Technology, Islamic University, Kushtia, Bangladesh. BSc and MSc programs in Biomedical Engineering since 2017."/>
+<meta name="keywords" content="Biomedical Engineering, Islamic University, IU BME, BME Bangladesh, বায়োমেডিকেল ইঞ্জিনিয়ারিং, ইসলামী বিশ্ববিদ্যালয়, Kushtia University, Medical Engineering Bangladesh, FET IU"/>
+<meta name="author" content="Department of Biomedical Engineering, Islamic University"/>
+<meta name="robots" content="index, follow"/>
+<meta name="language" content="English"/>
+<meta name="revisit-after" content="7 days"/>
+<meta name="geo.region" content="BD-K"/>
+<meta name="geo.placename" content="Kushtia, Bangladesh"/>
+
+<!-- Open Graph (Facebook, LinkedIn) -->
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://YOUR_DOMAIN_HERE/"/>
+<meta property="og:title" content="Department of Biomedical Engineering — Islamic University Bangladesh"/>
+<meta property="og:description" content="BSc and MSc programs in Biomedical Engineering at Islamic University, Kushtia. Established 2017. Faculty of Engineering and Technology (FET)."/>
+<meta property="og:image" content="https://YOUR_DOMAIN_HERE/uploads/og-image.jpg"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:site_name" content="IU Department of Biomedical Engineering"/>
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Dept. of Biomedical Engineering — Islamic University Bangladesh"/>
+<meta name="twitter:description" content="BSc & MSc in BME at Islamic University, Kushtia. Established 2017 under FET."/>
+<meta name="twitter:image" content="https://YOUR_DOMAIN_HERE/uploads/og-image.jpg"/>
+
+<!-- Canonical -->
+<link rel="canonical" href="https://YOUR_DOMAIN_HERE/"/>
+
+<!-- Sitemap reference -->
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml"/>
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Department of Biomedical Engineering, Islamic University Bangladesh",
+  "alternateName": "IU-BME",
+  "url": "https://YOUR_DOMAIN_HERE/",
+  "logo": "https://YOUR_DOMAIN_HERE/uploads/dept-logo.png",
+  "description": "The Department of Biomedical Engineering at Islamic University, Kushtia-Jhenaidah, Bangladesh offers BSc and MSc programs in Biomedical Engineering under the Faculty of Engineering and Technology (FET). Established in the academic session 2017-18.",
+  "foundingDate": "2017",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Faculty of Engineering and Technology, Islamic University",
+    "addressLocality": "Kushtia",
+    "postalCode": "7003",
+    "addressCountry": "BD"
+  },
+  "parentOrganization": {
+    "@type": "CollegeOrUniversity",
+    "name": "Islamic University",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Kushtia-Jhenaidah",
+      "postalCode": "7003",
+      "addressCountry": "BD"
+    }
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Academic Programs",
+    "itemListElement": [
+      {
+        "@type": "Course",
+        "name": "Bachelor of Science in Biomedical Engineering (BSc BME)",
+        "description": "4-year undergraduate program covering 75 courses totaling 160 credits.",
+        "provider": {
+          "@type": "EducationalOrganization",
+          "name": "Department of Biomedical Engineering, Islamic University"
+        }
+      },
+      {
+        "@type": "Course",
+        "name": "Master of Science in Biomedical Engineering (MSc BME)",
+        "description": "Postgraduate program in Biomedical Engineering.",
+        "provider": {
+          "@type": "EducationalOrganization",
+          "name": "Department of Biomedical Engineering, Islamic University"
+        }
+      }
+    ]
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0A1628;--navy-mid:#112240;--navy-light:#1a3a6b;
+  --teal:#0EA5E9;--teal-dark:#0284C7;--teal-pale:#E0F2FE;
+  --gold:#F59E0B;--gold-pale:#FEF3C7;
+  --white:#fff;--gray-50:#F8FAFC;--gray-100:#F1F5F9;
+  --gray-200:#E2E8F0;--gray-300:#CBD5E1;--gray-500:#64748B;
+  --gray-700:#334155;--gray-900:#0F172A;
+  --font-d:'Playfair Display',serif;--font-b:'Inter',sans-serif;--font-m:'JetBrains Mono',monospace;
+  --sh-sm:0 1px 3px rgba(0,0,0,.07);--sh-md:0 4px 16px rgba(10,22,40,.08);
+  --sh-lg:0 12px 40px rgba(10,22,40,.12);--sh-xl:0 24px 64px rgba(10,22,40,.16);
+  --r:12px;--r-lg:20px;--nav-h:72px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);color:var(--gray-900);background:var(--white);line-height:1.6;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--gray-100);}::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px;}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);background:rgba(255,255,255,.93);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--gray-200);display:flex;align-items:center;transition:box-shadow .3s;}
+#navbar.scrolled{box-shadow:var(--sh-md);}
+.nav-inner{max-width:1280px;margin:0 auto;width:100%;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.nav-brand{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.nav-logos{display:flex;align-items:center;gap:10px;}
+.nav-logo-img{height:44px;width:auto;object-fit:contain;}
+.nav-logo-fallback{width:44px;height:44px;background:linear-gradient(135deg,var(--navy),var(--navy-light));border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.nav-logo-fallback svg{width:26px;height:26px;}
+.nav-divider{width:1px;height:32px;background:var(--gray-200);}
+.nav-title{display:flex;flex-direction:column;}
+.nav-title span:first-child{font-family:var(--font-d);font-size:14px;font-weight:600;color:var(--navy);line-height:1.2;}
+.nav-title span:last-child{font-size:11px;color:var(--gray-500);letter-spacing:.5px;text-transform:uppercase;font-weight:500;}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--gray-700);text-decoration:none;padding:7px 12px;border-radius:8px;transition:color .2s,background .2s;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--teal);background:var(--teal-pale);}
+.nav-admin{background:var(--navy)!important;color:var(--white)!important;font-weight:600!important;}
+.nav-admin:hover{background:var(--navy-light)!important;color:var(--white)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px;transition:.3s;}
+
+/* MOBILE NAV */
+.mobile-nav{display:none;position:fixed;inset:0;z-index:999;background:rgba(10,22,40,.97);flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-family:var(--font-d);font-size:26px;font-weight:600;color:var(--white);text-decoration:none;transition:color .2s;}
+.mobile-nav a:hover{color:var(--teal);}
+.mobile-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--white);font-size:32px;cursor:pointer;}
+
+/* HERO */
+#hero{min-height:100vh;background:var(--navy);position:relative;overflow:hidden;display:flex;align-items:center;padding-top:var(--nav-h);}
+.mesh{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 80% at 10% 20%,rgba(14,165,233,.18) 0%,transparent 60%),radial-gradient(ellipse 60% 60% at 90% 80%,rgba(245,158,11,.12) 0%,transparent 55%),radial-gradient(ellipse 50% 50% at 60% 30%,rgba(14,165,233,.09) 0%,transparent 50%);}
+.grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(14,165,233,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(14,165,233,.04) 1px,transparent 1px);background-size:48px 48px;}
+.ecg-wrap{position:absolute;bottom:15%;left:0;right:0;pointer-events:none;overflow:hidden;height:60px;opacity:.2;}
+.ecg-svg{width:200%;height:100%;animation:ecgScroll 8s linear infinite;}
+@keyframes ecgScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.hero-inner{max-width:1280px;margin:0 auto;width:100%;padding:80px 32px;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(14,165,233,.15);border:1px solid rgba(14,165,233,.3);color:var(--teal);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:24px;}
+.hero-badge span{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
+.hero-h1{font-family:var(--font-d);font-size:clamp(36px,4.5vw,64px);font-weight:700;color:var(--white);line-height:1.1;letter-spacing:-1px;margin-bottom:20px;}
+.hero-h1 em{font-style:normal;color:var(--teal);}
+.hero-p{font-size:16px;color:rgba(255,255,255,.62);line-height:1.8;max-width:480px;margin-bottom:36px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-prim{background:var(--teal);color:var(--white);padding:13px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 8px 24px rgba(14,165,233,.35);}
+.btn-prim:hover{background:var(--teal-dark);transform:translateY(-2px);box-shadow:0 12px 32px rgba(14,165,233,.45);}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--white);padding:13px 28px;border-radius:10px;border:1px solid rgba(255,255,255,.18);font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .2s,transform .2s;}
+.btn-ghost:hover{background:rgba(255,255,255,.15);transform:translateY(-2px);}
+.hero-stats{display:flex;flex-direction:column;gap:18px;}
+.stat-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:22px 26px;backdrop-filter:blur(10px);transition:background .2s,border-color .2s,transform .2s;}
+.stat-card:hover{background:rgba(255,255,255,.08);border-color:rgba(14,165,233,.3);transform:translateX(4px);}
+.stat-row{display:flex;align-items:center;gap:18px;}
+.stat-icon{width:46px;height:46px;border-radius:11px;background:rgba(14,165,233,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.stat-icon svg{width:22px;height:22px;color:var(--teal);}
+.stat-num{font-family:var(--font-d);font-size:34px;font-weight:700;color:var(--white);line-height:1;}
+.stat-num span{color:var(--teal);}
+.stat-lbl{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;font-weight:500;}
+
+/* SECTIONS */
+section{padding:88px 32px;}
+.container{max-width:1280px;margin:0 auto;}
+.eyebrow{font-family:var(--font-m);font-size:11px;font-weight:500;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.sec-title{font-family:var(--font-d);font-size:clamp(26px,3.5vw,42px);font-weight:700;color:var(--navy);line-height:1.15;letter-spacing:-.5px;}
+.sec-sub{font-size:15px;color:var(--gray-500);line-height:1.75;max-width:560px;margin-top:14px;}
+.sec-head{margin-bottom:52px;}
+.divider{width:44px;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:2px;margin-top:16px;}
+.sec-head-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:52px;}
+.see-all{font-size:13px;font-weight:600;color:var(--teal);text-decoration:none;}
+.see-all:hover{text-decoration:underline;}
+
+/* NOTICES + NEWS */
+#notices{background:var(--gray-50);}
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.col-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray-500);margin-bottom:12px;}
+.notice-list{display:flex;flex-direction:column;gap:10px;}
+.notice-item{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r);padding:18px 20px;display:flex;align-items:flex-start;gap:14px;transition:box-shadow .2s,border-color .2s,transform .2s;cursor:pointer;}
+.notice-item:hover{box-shadow:var(--sh-md);border-color:var(--teal);transform:translateX(4px);}
+.ndot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+.ndot.urgent{background:var(--gold);}
+.ndot.new{background:var(--teal);}
+.ndot.normal{background:var(--gray-300);}
+.notice-text h4{font-size:13px;font-weight:600;color:var(--navy);line-height:1.4;}
+.notice-text p{font-size:11px;color:var(--gray-500);margin-top:3px;}
+.notice-text a{font-size:11px;color:var(--teal);font-weight:600;text-decoration:none;margin-top:4px;display:inline-block;}
+.nbadge{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:3px 9px;border-radius:100px;margin-left:auto;flex-shrink:0;}
+.nbadge.urgent{background:var(--gold-pale);color:#92400E;}
+.nbadge.new{background:var(--teal-pale);color:var(--teal-dark);}
+.news-feed{display:flex;flex-direction:column;gap:16px;}
+.news-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r);overflow:hidden;display:flex;transition:box-shadow .2s,border-color .2s;}
+.news-card:hover{box-shadow:var(--sh-md);border-color:var(--gray-300);}
+.news-date{background:var(--navy);color:var(--white);padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:66px;text-align:center;flex-shrink:0;}
+.news-date .day{font-family:var(--font-d);font-size:26px;font-weight:700;line-height:1;}
+.news-date .mon{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;opacity:.65;margin-top:3px;}
+.news-body{padding:16px 18px;}
+.news-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--teal);margin-bottom:6px;}
+.news-body h4{font-size:13px;font-weight:600;color:var(--navy);line-height:1.5;}
+.news-body p{font-size:12px;color:var(--gray-500);margin-top:5px;}
+.news-body a{font-size:11px;color:var(--teal);font-weight:600;text-decoration:none;margin-top:6px;display:inline-block;}
+
+/* ABOUT */
+#about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.about-img{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:80px;}
+.about-img img{width:100%;height:100%;object-fit:cover;}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;}
+.about-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--r);padding:18px 20px;}
+.about-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--teal);margin-bottom:8px;}
+.about-card p{font-size:13px;color:var(--gray-700);line-height:1.6;}
+
+/* FACULTY */
+#faculty{background:var(--gray-50);}
+.faculty-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:24px;}
+.faculty-card{border:1px solid var(--gray-200);border-radius:var(--r-lg);overflow:hidden;background:var(--white);transition:box-shadow .3s,transform .3s;cursor:pointer;}
+.faculty-card:hover{box-shadow:var(--sh-xl);transform:translateY(-6px);}
+.faculty-img-wrap{height:190px;background:var(--gray-100);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.faculty-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:top;}
+.faculty-avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:28px;font-weight:700;color:var(--white);border:4px solid var(--white);box-shadow:var(--sh-md);}
+.faculty-role-badge{position:absolute;top:14px;left:14px;background:var(--navy);color:var(--white);font-size:10px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;padding:4px 11px;border-radius:100px;}
+.faculty-body{padding:20px;}
+.faculty-body h3{font-family:var(--font-d);font-size:16px;font-weight:600;color:var(--navy);}
+.faculty-body .spec{font-size:12px;color:var(--teal);font-weight:500;margin-top:3px;}
+.faculty-body .eml{font-size:11px;color:var(--gray-500);margin-top:7px;}
+.faculty-nums{display:flex;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--gray-100);}
+.fnum{flex:1;text-align:center;}
+.fnum .n{font-family:var(--font-d);font-size:20px;font-weight:700;color:var(--navy);}
+.fnum .l{font-size:10px;color:var(--gray-500);}
+.faculty-links{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.flink{flex:1;min-width:80px;padding:7px 10px;border-radius:7px;font-size:11px;font-weight:600;text-decoration:none;text-align:center;transition:background .2s,color .2s;}
+.flink.prim{background:var(--teal-pale);color:var(--teal-dark);}
+.flink.prim:hover{background:var(--teal);color:var(--white);}
+.flink.sec{background:var(--gray-100);color:var(--gray-700);}
+.flink.sec:hover{background:var(--gray-200);}
+
+/* ACADEMIC */
+#academic{background:var(--white);}
+.acad-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+.course-list{display:flex;flex-direction:column;gap:12px;}
+.course-item{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--r);padding:16px 20px;display:flex;align-items:center;gap:16px;transition:box-shadow .2s,border-color .2s;}
+.course-item:hover{box-shadow:var(--sh-md);border-color:var(--teal);}
+.ccode{font-family:var(--font-m);font-size:11px;font-weight:500;color:var(--teal);background:var(--teal-pale);padding:5px 10px;border-radius:6px;flex-shrink:0;}
+.cname{font-size:14px;font-weight:600;color:var(--navy);}
+.ccred{font-size:11px;color:var(--gray-500);margin-top:2px;}
+.labs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.lab-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--r);overflow:hidden;transition:box-shadow .2s,border-color .2s,transform .2s;}
+.lab-card:hover{box-shadow:var(--sh-md);border-color:var(--teal);transform:translateY(-3px);}
+.lab-img{height:120px;background:var(--gray-200);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:40px;}
+.lab-img img{width:100%;height:100%;object-fit:cover;}
+.lab-body{padding:18px;}
+.lab-body h4{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:5px;}
+.lab-body p{font-size:12px;color:var(--gray-500);line-height:1.6;}
+.lab-body a{font-size:11px;color:var(--teal);font-weight:600;text-decoration:none;margin-top:8px;display:inline-block;}
+.lab-meta{font-size:11px;color:var(--gray-500);margin-top:6px;}
+
+/* RESEARCH */
+#research{background:var(--navy);position:relative;overflow:hidden;}
+#research .eyebrow{color:var(--gold);}
+#research .sec-title{color:var(--white);}
+#research .sec-sub{color:rgba(255,255,255,.55);max-width:100%;}
+.res-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;}
+.intl-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+.istat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:18px 20px;}
+.istat .n{font-family:var(--font-d);font-size:34px;font-weight:700;color:var(--white);}
+.istat .n span{color:var(--teal);}
+.istat .l{font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;}
+.collab-list{display:flex;flex-direction:column;gap:12px;}
+.collab-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:16px 20px;display:flex;align-items:center;gap:14px;}
+.cflag{width:34px;height:34px;border-radius:8px;background:rgba(14,165,233,.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cinfo h4{font-size:13px;font-weight:600;color:var(--white);}
+.cinfo p{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;}
+.cinfo a{font-size:11px;color:var(--teal);text-decoration:none;font-weight:500;}
+.ctag{margin-left:auto;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--teal);background:rgba(14,165,233,.15);padding:3px 9px;border-radius:100px;flex-shrink:0;}
+.ctag.mou{color:var(--gold);background:rgba(245,158,11,.15);}
+.res-areas{display:flex;flex-direction:column;gap:18px;}
+.res-area{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:24px;transition:background .2s,border-color .2s;}
+.res-area:hover{background:rgba(255,255,255,.08);border-color:rgba(14,165,233,.3);}
+.area-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;}
+.area-icon{width:42px;height:42px;border-radius:10px;background:rgba(14,165,233,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.area-icon svg{width:20px;height:20px;color:var(--teal);}
+.area-top h3{font-size:16px;font-weight:600;color:var(--white);flex:1;}
+.res-area p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;}
+.area-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.atag{font-size:11px;font-weight:500;color:rgba(255,255,255,.55);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:3px 10px;border-radius:100px;}
+.area-lead{font-size:11px;color:rgba(255,255,255,.4);margin-top:10px;}
+.res-area a{font-size:11px;color:var(--teal);text-decoration:none;font-weight:600;margin-top:8px;display:inline-block;}
+
+/* STUDENTS */
+#students{background:var(--white);}
+.students-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start;}
+.batch-list{display:flex;flex-direction:column;gap:10px;}
+.batch-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;gap:18px;transition:box-shadow .2s,border-color .2s;}
+.batch-card:hover{box-shadow:var(--sh-md);border-color:var(--teal);}
+.byear{font-family:var(--font-d);font-size:22px;font-weight:700;color:var(--navy);flex-shrink:0;}
+.binfo h4{font-size:14px;font-weight:600;color:var(--navy);}
+.binfo p{font-size:12px;color:var(--gray-500);margin-top:2px;}
+.bcount{margin-left:auto;background:var(--teal-pale);color:var(--teal-dark);font-size:12px;font-weight:700;padding:5px 13px;border-radius:100px;flex-shrink:0;}
+.bprog{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px;color:var(--teal);}
+.alumni-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--r-lg);padding:28px;}
+.alumni-box h3{font-family:var(--font-d);font-size:18px;font-weight:600;color:var(--navy);margin-bottom:20px;}
+.alumni-list{display:flex;flex-direction:column;}
+.alumni-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--gray-200);}
+.alumni-item:last-child{border-bottom:none;padding-bottom:0;}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy));display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:15px;font-weight:700;color:var(--white);flex-shrink:0;overflow:hidden;}
+.av img{width:100%;height:100%;object-fit:cover;}
+.ai h4{font-size:13px;font-weight:600;color:var(--navy);}
+.ai p{font-size:11px;color:var(--gray-500);margin-top:2px;}
+.ai a{font-size:11px;color:var(--teal);text-decoration:none;font-weight:500;}
+.abatch{margin-left:auto;font-size:10px;font-weight:600;color:var(--teal);background:var(--teal-pale);padding:3px 9px;border-radius:100px;flex-shrink:0;}
+
+/* FOOTER */
+footer{background:var(--gray-900);color:var(--white);padding:60px 32px 28px;}
+.footer-inner{max-width:1280px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
+.footer-brand h3{font-family:var(--font-d);font-size:18px;font-weight:600;color:var(--white);margin-bottom:10px;}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.7;}
+.footer-logos{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.footer-logo-img{height:40px;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.8;}
+.footer-socials{display:flex;gap:10px;margin-top:16px;}
+.social-btn{width:34px;height:34px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:rgba(255,255,255,.55);font-size:13px;font-weight:700;transition:background .2s,border-color .2s;cursor:pointer;}
+.social-btn:hover{background:var(--teal);border-color:var(--teal);color:var(--white);}
+.footer-col h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:14px;}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.55);text-decoration:none;margin-bottom:9px;transition:color .2s;}
+.footer-col a:hover{color:var(--teal);}
+.footer-bottom{padding-top:28px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.3);flex-wrap:wrap;gap:8px;}
+.footer-bottom a{color:var(--teal);text-decoration:none;}
+
+/* SCROLL TOP */
+#scrollTop{position:fixed;bottom:26px;right:26px;z-index:900;width:42px;height:42px;border-radius:11px;background:var(--teal);color:var(--white);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--sh-lg);opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s;}
+#scrollTop.visible{opacity:1;transform:translateY(0);}
+#scrollTop:hover{background:var(--teal-dark);}
+
+/* LOADER */
+.skeleton{background:linear-gradient(90deg,var(--gray-100) 25%,var(--gray-200) 50%,var(--gray-100) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:6px;}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-stats{flex-direction:row;flex-wrap:wrap;}
+  .stat-card{flex:1;min-width:190px;}
+  .res-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px;}
+  .about-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  section{padding:60px 20px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .news-grid,.acad-grid,.students-grid{grid-template-columns:1fr;}
+  .labs-grid{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:32px;}
+  .hero-btns{flex-direction:column;}
+  .btn-prim,.btn-ghost{justify-content:center;}
+  .faculty-grid{grid-template-columns:1fr;}
+  .labs-grid{grid-template-columns:1fr;}
+  .intl-stats{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-logos">
+        <div id="navUnivLogoWrap"></div>
+        <div class="nav-divider" id="logoDivider" style="display:none;"></div>
+        <div id="navDeptLogoWrap"></div>
+        <div class="nav-logo-fallback" id="navFallbackLogo" style="display:none;">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 26s-11-7.5-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 27 12c0 6.5-11 14-11 14z" fill="rgba(14,165,233,.25)" stroke="#0EA5E9" stroke-width="1.5"/><path d="M8 16h3l2-4 2 8 2-6 2 2h3" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+      </div>
+      <div class="nav-title">
+        <span id="navDeptName">Biomedical Engineering</span>
+        <span id="navUnivName">Islamic University, Bangladesh</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#academic">Academic</a>
+      <a href="#research">Research</a>
+      <a href="#students">Students</a>
+      <a href="#contact">Contact</a>
+      <a href="/admin/login" class="nav-admin">Admin</a>
+    </div>
+    <button class="hamburger" onclick="toggleMob()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="toggleMob()">✕</button>
+  <a href="#" onclick="toggleMob()">Home</a>
+  <a href="#faculty" onclick="toggleMob()">Faculty</a>
+  <a href="#academic" onclick="toggleMob()">Academic</a>
+  <a href="#research" onclick="toggleMob()">Research</a>
+  <a href="#students" onclick="toggleMob()">Students</a>
+  <a href="#contact" onclick="toggleMob()">Contact</a>
+  <a href="/admin/login" style="color:var(--teal);">Admin Login</a>
+</div>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="mesh"></div><div class="grid-bg"></div>
+  <div class="ecg-wrap"><svg class="ecg-svg" viewBox="0 0 1440 60" preserveAspectRatio="none" fill="none"><path d="M0 30H180L220 6L240 54L260 18L280 42L300 30H480L520 6L540 54L560 18L580 42L600 30H780L820 6L840 54L860 18L880 42L900 30H1080L1120 6L1140 54L1160 18L1180 42L1200 30H1440" stroke="#0EA5E9" stroke-width="1.5"/></svg></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span></span><span id="heroBadge">Est. 2010 — Dept. of BME</span></div>
+      <h1 class="hero-h1" id="heroH1">Engineering the Future of <em>Human Health</em></h1>
+      <p class="hero-p" id="heroP">Loading...</p>
+      <div class="hero-btns">
+        <a class="btn-prim" id="heroBtn1" href="#academic">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span id="heroBtn1Text">Explore Programs</span>
+        </a>
+        <a class="btn-ghost" id="heroBtn2" href="#research">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <span id="heroBtn2Text">Research Areas</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat-card"><div class="stat-row"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="stat-num" id="statStudents">—<span>+</span></div><div class="stat-lbl">Enrolled Students</div></div></div></div>
+      <div class="stat-card"><div class="stat-row"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><div><div class="stat-num" id="statFaculty">—<span>+</span></div><div class="stat-lbl">Faculty Members</div></div></div></div>
+      <div class="stat-card"><div class="stat-row"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div><div class="stat-num" id="statCollabs">—</div><div class="stat-lbl">International Collaborations</div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTICES & NEWS -->
+<section id="notices">
+  <div class="container">
+    <div class="sec-head-row">
+      <div><p class="eyebrow">Latest Updates</p><h2 class="sec-title">Notices & News</h2><div class="divider"></div></div>
+    </div>
+    <div class="news-grid">
+      <div><p class="col-label">📌 Notice Board</p><div class="notice-list" id="noticeList"></div></div>
+      <div><p class="col-label">📰 Department News</p><div class="news-feed" id="newsFeed"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <p class="eyebrow">About Us</p>
+        <h2 class="sec-title" id="aboutTitle">About the Department</h2>
+        <div class="divider"></div>
+        <p id="aboutText" style="font-size:15px;color:var(--gray-700);line-height:1.8;margin-top:18px;"></p>
+        <div class="about-cards">
+          <div class="about-card"><h4>🎯 Vision</h4><p id="aboutVision"></p></div>
+          <div class="about-card"><h4>🚀 Mission</h4><p id="aboutMission"></p></div>
+        </div>
+      </div>
+      <div class="about-img" id="aboutImgWrap">🏥</div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section id="faculty">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">Our Team</p>
+      <h2 class="sec-title">Faculty Members</h2>
+      <div class="divider"></div>
+      <p class="sec-sub">Distinguished researchers and educators shaping the future of biomedical engineering.</p>
+    </div>
+    <div class="faculty-grid" id="facultyGrid"></div>
+  </div>
+</section>
+
+<!-- ACADEMIC -->
+<section id="academic">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">Curriculum & Facilities</p>
+      <h2 class="sec-title">Academic Programs</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="acad-grid">
+      <div>
+        <h3 style="font-family:var(--font-d);font-size:20px;color:var(--navy);margin-bottom:20px;">Course Curriculum</h3>
+        <div class="course-list" id="courseList"></div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-d);font-size:20px;color:var(--navy);margin-bottom:20px;">Laboratory Facilities</h3>
+        <div class="labs-grid" id="labsGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="mesh"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="sec-head">
+      <p class="eyebrow">Research & International</p>
+      <h2 class="sec-title">Global Research Impact</h2>
+      <div class="divider" style="background:linear-gradient(90deg,var(--gold),var(--teal));"></div>
+      <p class="sec-sub">Collaborating with leading institutions worldwide to drive groundbreaking innovations.</p>
+    </div>
+    <div class="res-grid">
+      <div>
+        <div class="intl-stats" id="intlStats"></div>
+        <h3 style="font-family:var(--font-d);font-size:16px;color:var(--white);margin-bottom:14px;">International Collaborations</h3>
+        <div class="collab-list" id="collabList"></div>
+      </div>
+      <div class="res-areas" id="resAreas"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENTS -->
+<section id="students">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">Our Community</p>
+      <h2 class="sec-title">Students & Alumni</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="students-grid">
+      <div id="batchesSection"></div>
+      <div class="alumni-box">
+        <h3>Notable Alumni</h3>
+        <div class="alumni-list" id="alumniList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logos" id="footerLogos"></div>
+        <h3 id="footerDeptName">Department of Biomedical Engineering</h3>
+        <p id="footerText"></p>
+        <div class="footer-socials" id="footerSocials"></div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#">Home</a><a href="#faculty">Faculty</a><a href="#academic">Academic</a>
+        <a href="#research">Research</a><a href="#students">Students</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#">Course Curriculum (PDF)</a><a href="#">Lab Manual</a>
+        <a href="#">Thesis Guidelines</a><a href="#">Forms & Downloads</a>
+        <a href="#" id="footerUnivLink">IU Main Website</a>
+      </div>
+      <div class="footer-col" id="footerContact"></div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footerCopy">© 2024 Dept. of Biomedical Engineering, Islamic University Bangladesh.</span>
+      <span><a href="/admin/login">Admin Login</a></span>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+// ─── LOAD & RENDER ───
+async function loadSite() {
+  const d = await fetch('/api/content').then(r => r.json());
+  const s = d.site || {};
+
+  // NAV / TITLE
+  document.title = `${s.department_name || 'BME'} — ${s.university_name || 'Islamic University'}`;
+  document.getElementById('navDeptName').textContent = s.department_short ? `Dept. of ${s.department_short}` : 'Biomedical Engineering';
+  document.getElementById('navUnivName').textContent = s.university_name || 'Islamic University, Bangladesh';
+  renderLogos(s, 'navUnivLogoWrap', 'navDeptLogoWrap', 'logoDivider', 'navFallbackLogo');
+
+  // HERO
+  const yr = s.established ? `Est. ${s.established} — ` : '';
+  document.getElementById('heroBadge').textContent = yr + (s.department_short || 'BME') + ' Department';
+  const h = s.hero_headline || '';
+  const last = h.lastIndexOf(' ');
+  document.getElementById('heroH1').innerHTML = last > 0 ? h.slice(0,last) + ' <em>' + h.slice(last+1) + '</em>' : `<em>${h}</em>`;
+  document.getElementById('heroP').textContent = s.hero_subtext || '';
+  document.getElementById('heroBtn1Text').textContent = s.hero_btn1_text || 'Explore Programs';
+  document.getElementById('heroBtn1').href = s.hero_btn1_link || '#academic';
+  document.getElementById('heroBtn2Text').textContent = s.hero_btn2_text || 'Research Areas';
+  document.getElementById('heroBtn2').href = s.hero_btn2_link || '#research';
+  document.getElementById('statStudents').innerHTML = `${s.total_students||'—'}<span>+</span>`;
+  document.getElementById('statFaculty').innerHTML = `${s.total_faculty||'—'}<span>+</span>`;
+  document.getElementById('statCollabs').textContent = s.intl_collaborations || '—';
+
+  // ABOUT
+  document.getElementById('aboutTitle').textContent = s.about_title || 'About the Department';
+  document.getElementById('aboutText').textContent = s.about_text || '';
+  document.getElementById('aboutVision').textContent = s.about_vision || '';
+  document.getElementById('aboutMission').textContent = s.about_mission || '';
+
+  // NOTICES
+  const nl = document.getElementById('noticeList');
+  nl.innerHTML = (d.notices || []).slice(0,6).map(n => `
+    <div class="notice-item" ${n.link?`onclick="window.open('${n.link}','_blank')" style="cursor:pointer;"`:''}>
+      <div class="ndot ${n.priority||'normal'}"></div>
+      <div class="notice-text">
+        <h4>${n.title}</h4>
+        <p>${n.date||''}</p>
+        ${n.link && n.link_text ? `<a href="${n.link}" target="_blank">${n.link_text} →</a>` : ''}
+      </div>
+      ${n.priority !== 'normal' ? `<span class="nbadge ${n.priority}">${n.priority}</span>` : ''}
+    </div>`).join('');
+
+  // NEWS
+  const nf = document.getElementById('newsFeed');
+  nf.innerHTML = (d.news || []).slice(0,4).map(n => {
+    const dt = n.date ? new Date(n.date) : null;
+    return `<div class="news-card">
+      <div class="news-date">
+        <span class="day">${dt ? dt.getDate() : '--'}</span>
+        <span class="mon">${dt ? dt.toLocaleString('en',{month:'short'}) : ''}</span>
+      </div>
+      <div class="news-body">
+        <div class="news-tag">${n.category||''}</div>
+        <h4>${n.title}</h4>
+        <p>${n.summary||''}</p>
+        ${n.link && n.link_text ? `<a href="${n.link}" target="_blank">${n.link_text} →</a>` : ''}
+      </div>
+    </div>`;}).join('');
+
+  // FACULTY
+  const fg = document.getElementById('facultyGrid');
+  const sortedFaculty = (d.faculty||[]).sort((a,b) => (a.order||99)-(b.order||99));
+  fg.innerHTML = sortedFaculty.map(f => {
+    const initials = (f.name||'?').split(' ').filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+    return `<div class="faculty-card">
+      <div class="faculty-img-wrap">
+        ${f.photo ? `<img src="${f.photo}" alt="${f.name}" loading="lazy"/>` : `<div class="faculty-avatar">${initials}</div>`}
+        <div class="faculty-role-badge">${f.designation||'Faculty'}</div>
+      </div>
+      <div class="faculty-body">
+        <h3>${f.name||''}</h3>
+        ${f.name_bn ? `<div style="font-size:12px;color:var(--gray-500);margin-top:2px;">${f.name_bn}</div>` : ''}
+        <div class="spec">${f.specialty||''}</div>
+        <div class="eml">${f.email||''}</div>
+        <div class="faculty-nums">
+          <div class="fnum"><div class="n">${f.publications||0}</div><div class="l">Publications</div></div>
+          <div class="fnum"><div class="n">${f.projects||0}</div><div class="l">Projects</div></div>
+          <div class="fnum"><div class="n">${f.citations||0}</div><div class="l">Citations</div></div>
+        </div>
+        <div class="faculty-links">
+          ${f.scholar_url ? `<a class="flink prim" href="${f.scholar_url}" target="_blank">Google Scholar</a>` : ''}
+          ${f.cv_link ? `<a class="flink sec" href="${f.cv_link}" target="_blank">Download CV</a>` : ''}
+          ${f.linkedin_url ? `<a class="flink sec" href="${f.linkedin_url}" target="_blank">LinkedIn</a>` : ''}
+          ${f.personal_website ? `<a class="flink prim" href="${f.personal_website}" target="_blank">Website</a>` : ''}
+          ${!f.scholar_url && !f.cv_link && !f.linkedin_url && !f.personal_website ? `<span class="flink sec" style="pointer-events:none;">${f.email||''}</span>` : ''}
+        </div>
+      </div>
+    </div>`;}).join('');
+
+  // COURSES
+  document.getElementById('courseList').innerHTML = (d.courses||[]).map(c => `
+    <div class="course-item">
+      <div class="ccode">${c.code}</div>
+      <div><div class="cname">${c.name}</div><div class="ccred">${c.credits} Credits · ${c.year||''}</div></div>
+    </div>`).join('');
+
+  // LABS
+  document.getElementById('labsGrid').innerHTML = (d.labs||[]).map(l => `
+    <div class="lab-card">
+      <div class="lab-img">${l.image ? `<img src="${l.image}" alt="${l.name}" loading="lazy"/>` : '🔬'}</div>
+      <div class="lab-body">
+        <h4>${l.name}</h4>
+        <p>${l.description||''}</p>
+        ${l.capacity ? `<div class="lab-meta">👥 Capacity: ${l.capacity}</div>` : ''}
+        ${l.link ? `<a href="${l.link}" target="_blank">Learn more →</a>` : ''}
+      </div>
+    </div>`).join('');
+
+  // RESEARCH INTL STATS
+  document.getElementById('intlStats').innerHTML = `
+    <div class="istat"><div class="n">${s.intl_students||0}<span></span></div><div class="l">International Students</div></div>
+    <div class="istat"><div class="n">${s.intl_collaborations||0}<span></span></div><div class="l">Partner Universities</div></div>`;
+
+  // COLLABS
+  document.getElementById('collabList').innerHTML = (d.collaborations||[]).map(c => `
+    <div class="collab-item">
+      <div class="cflag">${c.flag||'🌍'}</div>
+      <div class="cinfo">
+        <h4>${c.name}${c.country ? `, ${c.country}` : ''}</h4>
+        <p>${c.area||''} ${c.since ? `· Since ${c.since}` : ''}</p>
+        ${c.link ? `<a href="${c.link}" target="_blank">Visit →</a>` : ''}
+      </div>
+      <span class="ctag ${c.status==='MOU'?'mou':''}">${c.status||''}</span>
+    </div>`).join('');
+
+  // RESEARCH AREAS
+  document.getElementById('resAreas').innerHTML = (d.research_areas||[]).map(r => `
+    <div class="res-area">
+      <div class="area-top">
+        <div class="area-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>${r.title}</h3>
+      </div>
+      <p>${r.description||''}</p>
+      <div class="area-tags">${(r.tags||'').split(',').filter(Boolean).map(t=>`<span class="atag">${t.trim()}</span>`).join('')}</div>
+      ${r.lead_faculty ? `<div class="area-lead">👤 Led by: ${r.lead_faculty}</div>` : ''}
+      ${r.link ? `<a href="${r.link}" target="_blank">Learn more →</a>` : ''}
+    </div>`).join('');
+
+  // BATCHES
+  const bscBatches = (d.batches||[]).filter(b => b.program === 'BSc BME');
+  const mscBatches = (d.batches||[]).filter(b => b.program === 'MSc BME');
+  let bHTML = '';
+  if (bscBatches.length) {
+    bHTML += `<h3 style="font-family:var(--font-d);font-size:18px;color:var(--navy);margin-bottom:14px;">BSc Biomedical Engineering</h3><div class="batch-list">`;
+    bHTML += bscBatches.map(b => `<div class="batch-card"><div class="byear">${b.year}</div><div class="binfo"><div class="bprog">${b.program}</div><h4>${b.current}</h4><p>${b.description||''}</p></div><div class="bcount">${b.count} Students</div></div>`).join('');
+    bHTML += '</div>';
+  }
+  if (mscBatches.length) {
+    bHTML += `<h3 style="font-family:var(--font-d);font-size:18px;color:var(--navy);margin:24px 0 14px;">MSc Biomedical Engineering</h3><div class="batch-list">`;
+    bHTML += mscBatches.map(b => `<div class="batch-card"><div class="byear">${b.year}</div><div class="binfo"><div class="bprog">${b.program}</div><h4>${b.current}</h4><p>${b.description||''}</p></div><div class="bcount">${b.count} Students</div></div>`).join('');
+    bHTML += '</div>';
+  }
+  document.getElementById('batchesSection').innerHTML = bHTML;
+
+  // ALUMNI
+  document.getElementById('alumniList').innerHTML = (d.alumni||[]).map(a => {
+    const init = (a.name||'?')[0].toUpperCase();
+    return `<div class="alumni-item">
+      <div class="av">${a.photo ? `<img src="${a.photo}" alt="${a.name}" loading="lazy"/>` : init}</div>
+      <div class="ai">
+        <h4>${a.name}</h4>
+        <p>${a.position||''} · ${a.organization||''}${a.country ? `, ${a.country}` : ''}</p>
+        ${a.linkedin ? `<a href="${a.linkedin}" target="_blank">LinkedIn →</a>` : ''}
+      </div>
+      <span class="abatch">${a.batch||''}</span>
+    </div>`;}).join('');
+
+  // FOOTER
+  renderLogos(s, 'footerLogosUniv', 'footerLogosDept', null, null, 'footerLogos', true);
+  document.getElementById('footerDeptName').textContent = s.department_name || 'Department of Biomedical Engineering';
+  document.getElementById('footerText').textContent = s.footer_text || '';
+  const socials = document.getElementById('footerSocials');
+  socials.innerHTML = '';
+  if (s.facebook_link) socials.innerHTML += `<a class="social-btn" href="${s.facebook_link}" target="_blank">fb</a>`;
+  if (s.linkedin_link) socials.innerHTML += `<a class="social-btn" href="${s.linkedin_link}" target="_blank">in</a>`;
+  if (s.youtube_link) socials.innerHTML += `<a class="social-btn" href="${s.youtube_link}" target="_blank">yt</a>`;
+  document.getElementById('footerContact').innerHTML = `
+    <h4>Contact</h4>
+    ${s.email ? `<a href="mailto:${s.email}">${s.email}</a>` : ''}
+    ${s.phone ? `<a href="tel:${s.phone}">${s.phone}</a>` : ''}
+    ${s.address ? `<a href="${s.map_link||'#'}" target="_blank">${s.address}</a>` : ''}
+    ${s.office_hours ? `<span style="color:rgba(255,255,255,.35);font-size:12px;">${s.office_hours}</span>` : ''}`;
+  document.getElementById('footerCopy').textContent = `© ${new Date().getFullYear()} ${s.department_name||'Dept. of BME'}, ${s.university_name||'Islamic University Bangladesh'}.`;
+
+  // SCROLL ANIMATIONS
+  document.querySelectorAll('.faculty-card,.notice-item,.news-card,.lab-card,.batch-card,.res-area,.collab-item,.alumni-item,.course-item').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(18px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease, box-shadow .2s, border-color .2s';
+    observer.observe(el);
+  });
+}
+
+function renderLogos(s, univId, deptId, dividerId, fallbackId, containerId, footer=false) {
+  const wrap = containerId ? document.getElementById(containerId) : null;
+  if (wrap) { wrap.innerHTML = ''; }
+  const hasBoth = s.university_logo && s.department_logo;
+  const hasEither = s.university_logo || s.department_logo;
+
+  if (footer) {
+    if (!wrap) return;
+    if (s.university_logo) wrap.innerHTML += `<img class="footer-logo-img" src="${s.university_logo}" alt="${s.university_name||'University'} Logo"/>`;
+    if (s.department_logo) wrap.innerHTML += `<img class="footer-logo-img" src="${s.department_logo}" alt="${s.department_name||'Department'} Logo"/>`;
+    return;
+  }
+  const univWrap = document.getElementById(univId);
+  const deptWrap = document.getElementById(deptId);
+  const div = dividerId ? document.getElementById(dividerId) : null;
+  const fallback = fallbackId ? document.getElementById(fallbackId) : null;
+  if (univWrap) univWrap.innerHTML = s.university_logo ? `<img class="nav-logo-img" src="${s.university_logo}" alt="University Logo"/>` : '';
+  if (deptWrap) deptWrap.innerHTML = s.department_logo ? `<img class="nav-logo-img" src="${s.department_logo}" alt="Dept Logo"/>` : '';
+  if (div) div.style.display = hasBoth ? 'block' : 'none';
+  if (fallback) fallback.style.display = hasEither ? 'none' : 'block';
+}
+
+// observer
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }});
+}, { threshold: 0.1 });
+
+// navbar
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 20);
+  document.getElementById('scrollTop').classList.toggle('visible', scrollY > 400);
+  const sections = ['hero','notices','about','faculty','academic','research','students','contact'];
+  const links = document.querySelectorAll('.nav-links a:not(.nav-admin)');
+  let cur = '';
+  sections.forEach(id => { const el = document.getElementById(id)||document.getElementById(id.split('#').pop()); if(el && el.getBoundingClientRect().top < 120) cur = id; });
+  links.forEach(l => { l.classList.remove('active'); const h = l.getAttribute('href'); if(h==='#'&&cur==='hero') l.classList.add('active'); else if(h==='#'+cur) l.classList.add('active'); });
+});
+
+function toggleMob() {
+  const m = document.getElementById('mobileNav');
+  m.classList.toggle('open');
+  document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+}
+
+loadSite();
+</script>
+</body>
+</html>

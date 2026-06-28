@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /uploads/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://YOUR_DOMAIN_HERE/sitemap.xml

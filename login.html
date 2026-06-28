@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Login — IU BME</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#0A1628;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.bg{position:fixed;inset:0;background:radial-gradient(ellipse 80% 80% at 10% 20%,rgba(14,165,233,.15) 0%,transparent 60%),radial-gradient(ellipse 60% 60% at 90% 80%,rgba(245,158,11,.1) 0%,transparent 55%);pointer-events:none;}
+.card{background:#fff;border-radius:20px;padding:44px 40px;width:100%;max-width:400px;box-shadow:0 24px 80px rgba(0,0,0,.3);position:relative;z-index:1;}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
+.logo-icon{width:46px;height:46px;background:linear-gradient(135deg,#0A1628,#1a3a6b);border-radius:11px;display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:26px;height:26px;}
+.logo-text h1{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#0A1628;line-height:1.2;}
+.logo-text p{font-size:11px;color:#64748B;font-weight:500;margin-top:2px;}
+h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#0A1628;margin-bottom:4px;}
+.sub{font-size:13px;color:#64748B;margin-bottom:28px;}
+label{display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:5px;}
+.field{margin-bottom:18px;}
+input{width:100%;padding:11px 14px;border:1.5px solid #E2E8F0;border-radius:9px;font-size:14px;font-family:'Inter',sans-serif;color:#0F172A;outline:none;transition:border-color .2s;background:#F8FAFC;}
+input:focus{border-color:#0EA5E9;background:#fff;box-shadow:0 0 0 3px rgba(14,165,233,.1);}
+.pass-wrap{position:relative;}
+.pass-wrap input{padding-right:42px;}
+.eye{position:absolute;right:13px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#94A3B8;font-size:16px;padding:0;}
+.btn{width:100%;padding:12px;background:#0A1628;color:#fff;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn:hover{background:#1a3a6b;}
+.btn:disabled{opacity:.6;cursor:not-allowed;}
+.err{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;padding:11px 14px;border-radius:8px;font-size:12px;margin-top:14px;display:none;}
+.err.show{display:block;}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.back{text-align:center;margin-top:20px;font-size:12px;color:#94A3B8;}
+.back a{color:#0EA5E9;text-decoration:none;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="card">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 26s-11-7.5-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 27 12c0 6.5-11 14-11 14z" fill="rgba(14,165,233,.25)" stroke="#0EA5E9" stroke-width="1.5"/><path d="M8 16h3l2-4 2 8 2-6 2 2h3" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </div>
+    <div class="logo-text"><h1>IU-BME Admin Panel</h1><p>Islamic University Bangladesh</p></div>
+  </div>
+  <h2>স্বাগতম!</h2>
+  <p class="sub">Admin Panel এ লগইন করুন।</p>
+  <div class="field"><label>ইউজারনেম</label><input type="text" id="u" placeholder="username" autocomplete="username"/></div>
+  <div class="field"><label>পাসওয়ার্ড</label><div class="pass-wrap"><input type="password" id="p" placeholder="পাসওয়ার্ড" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"/><button class="eye" type="button" onclick="this.previousElementSibling.type=this.previousElementSibling.type==='password'?'text':'password'">👁</button></div></div>
+  <button class="btn" id="btn" onclick="login()"><span id="bt">লগইন করুন →</span><div class="spin" id="sp"></div></button>
+  <div class="err" id="err"></div>
+  <div class="back"><a href="/">← মূল সাইটে ফিরুন</a></div>
+</div>
+<script>
+async function login(){
+  const btn=document.getElementById('btn'),bt=document.getElementById('bt'),sp=document.getElementById('sp'),err=document.getElementById('err');
+  btn.disabled=true;bt.style.display='none';sp.style.display='block';err.classList.remove('show');
+  try{
+    const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('u').value,password:document.getElementById('p').value})});
+    const d=await r.json();
+    if(d.ok){window.location='/admin';}
+    else{err.textContent=d.msg;err.classList.add('show');btn.disabled=false;bt.style.display='block';sp.style.display='none';}
+  }catch(e){err.textContent='সার্ভার এরর। পরে চেষ্টা করুন।';err.classList.add('show');btn.disabled=false;bt.style.display='block';sp.style.display='none';}
+}
+</script>
+</body>
+</html>

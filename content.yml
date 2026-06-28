@@ -1,0 +1,902 @@
+# ═══════════════════════════════════════════════════════
+#  IU-BME — সাইটের সমস্ত কন্টেন্ট
+# ═══════════════════════════════════════════════════════
+
+site:
+  university_logo: ""
+  department_logo: ""
+  university_name: "Islamic University"
+  university_name_bn: "ইসলামী বিশ্ববিদ্যালয়"
+  department_name: "Department of Biomedical Engineering"
+  department_name_bn: "বায়োমেডিকেল ইঞ্জিনিয়ারিং বিভাগ"
+  department_short: "BME"
+  established: "2017"
+  faculty_name: "Faculty of Engineering and Technology (FET)"
+  hero_headline: "Engineering the Future of Human Health"
+  hero_subtext: "The Department of Biomedical Engineering at Islamic University, under the Faculty of Engineering and Technology (FET), bridges the frontiers of engineering and life sciences — training the next generation of innovators who will transform patient care and biomedical technology in Bangladesh and beyond."
+  hero_btn1_text: "Explore Programs"
+  hero_btn1_link: "#academic"
+  hero_btn2_text: "Research Areas"
+  hero_btn2_link: "#research"
+  total_students: 0
+  total_faculty: 0
+  intl_collaborations: 0
+  intl_students: 0
+  about_title: "About the Department"
+  about_text: "Established in the academic session 2017–18, the Department of Biomedical Engineering at Islamic University, Kushtia, is dedicated to educating future biomedical engineers who will address the challenges of modern healthcare. Our curriculum integrates engineering principles with biological and medical sciences, preparing graduates for careers in research, industry, and clinical settings across Bangladesh and abroad."
+  about_vision: "To ensure sound academic environment which motivates and inspires students and to bring dignity to the department by imparting high quality education and research through its faculty and graduates — creating engineering knowledge and novel biomedical technology that improve the human condition through the advancement of clinical care."
+  about_mission: "To educate men and women who can bridge engineering with life sciences in the service of human health; to provide quality BME education through integration of engineering with biomedical sciences; to foster new knowledge and achieve leadership in BME research and novel technologies; and to develop strategic partnerships with academics, research institutions and medical industries."
+  phone: ""
+  email: ""
+  address: "Department of Biomedical Engineering, Faculty of Engineering and Technology, Islamic University, Kushtia-7003, Bangladesh"
+  office_hours: "Saturday – Wednesday, 9:00 AM – 4:00 PM"
+  map_link: ""
+  facebook_link: ""
+  linkedin_link: ""
+  youtube_link: ""
+  footer_text: "Committed to advancing healthcare through rigorous engineering education and impactful research since 2017."
+
+notices: []
+
+news: []
+
+faculty: []
+
+courses:
+  # ── 1ST YEAR 1ST SEMESTER ──
+  - id: 1
+    code: "BME-1101"
+    name: "Introduction to Biomedical Engineering"
+    credits: 3.0
+    year: "1st Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Definition, basic principles, main fields of BME, human biology, electrophysiology, biomaterials, biomechanics, bio-signals and bio-signal processing."
+
+  - id: 2
+    code: "BME-1102"
+    name: "Basic Biomedical Engineering Laboratory"
+    credits: 1.5
+    year: "1st Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Blood pressure measurement, BMI calculation, human skeletal system, organ rotation & flexibility measurement, familiarization of biomedical instruments, biomaterials applications."
+
+  - id: 3
+    code: "EEE-1103"
+    name: "Electrical Fundamentals for Biomedical Engineering"
+    credits: 3.0
+    year: "1st Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Voltage, current, power, Ohm's law, Kirchhoff's laws, circuit analysis, magnetic circuits, AC circuits, filters, measuring devices."
+
+  - id: 4
+    code: "EEE-1104"
+    name: "Electrical Fundamental Laboratory"
+    credits: 1.0
+    year: "1st Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Practical sessions on basic electrical circuits and measurements."
+
+  - id: 5
+    code: "CHE-1105"
+    name: "Physical and Inorganic Chemistry"
+    credits: 3.0
+    year: "1st Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Atomic structure, chemical bonding, thermodynamics, electrochemistry, inorganic compounds relevant to biomedical applications."
+
+  - id: 6
+    code: "CHE-1106"
+    name: "Chemistry Laboratory"
+    credits: 1.0
+    year: "1st Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Laboratory experiments in physical and inorganic chemistry."
+
+  - id: 7
+    code: "MATH-1107"
+    name: "Applied Mathematics"
+    credits: 3.0
+    year: "1st Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Differential calculus, integral calculus, differential equations, linear algebra for engineering applications."
+
+  - id: 8
+    code: "HUM-1109"
+    name: "Communicative Skills"
+    credits: 2.0
+    year: "1st Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Reading, writing, listening and speaking skills for professional engineering communication."
+
+  - id: 9
+    code: "HUM-1110"
+    name: "Communicative Skills Laboratory"
+    credits: 1.0
+    year: "1st Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Practical English language and communication laboratory sessions."
+
+  # ── 1ST YEAR 2ND SEMESTER ──
+  - id: 10
+    code: "EEE-1201"
+    name: "Electronics"
+    credits: 3.0
+    year: "1st Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Semiconductor devices, diodes, transistors, FETs, amplifiers, oscillators — fundamentals of electronics for biomedical applications."
+
+  - id: 11
+    code: "EEE-1202"
+    name: "Electronics Laboratory"
+    credits: 1.0
+    year: "1st Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "Laboratory experiments with diode, transistor and field effect transistor circuits."
+
+  - id: 12
+    code: "CHE-1203"
+    name: "Biochemistry"
+    credits: 3.0
+    year: "1st Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Carbohydrates, lipids, proteins, enzymes, nucleic acids, metabolism and biochemical processes in living systems."
+
+  - id: 13
+    code: "CHE-1204"
+    name: "Biochemistry Laboratory"
+    credits: 1.0
+    year: "1st Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "Practical biochemistry experiments including enzyme activity, protein analysis and carbohydrate testing."
+
+  - id: 14
+    code: "ICT-1205"
+    name: "Basic Computer and Information Technology"
+    credits: 3.0
+    year: "1st Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Computer organization, operating systems, programming basics, data structures, internet and digital tools for biomedical applications."
+
+  - id: 15
+    code: "ICT-1206"
+    name: "Basic CIT Laboratory"
+    credits: 1.0
+    year: "1st Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "Practical computing and information technology laboratory."
+
+  - id: 16
+    code: "MATH-1207"
+    name: "Mathematics for Engineering"
+    credits: 3.0
+    year: "1st Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Ordinary differential equations, Laplace transforms, Fourier series, vector calculus and complex variables."
+
+  - id: 17
+    code: "HUM-1209"
+    name: "Sociology and Economics"
+    credits: 2.0
+    year: "1st Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Fundamentals of sociology, economics and their relevance to engineering and healthcare."
+
+  - id: 18
+    code: "BME-1212"
+    name: "Viva-Voce"
+    credits: 1.0
+    year: "1st Year"
+    semester: "2nd"
+    type: "Viva"
+    description: "Oral examination covering 1st year courses."
+
+  # ── 2ND YEAR 1ST SEMESTER ──
+  - id: 19
+    code: "BME-2101"
+    name: "Human Anatomy and Physiology"
+    credits: 3.0
+    year: "2nd Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Skeletal, muscular, nervous, cardiovascular, respiratory, digestive and endocrine systems; organ structure and physiological functions."
+
+  - id: 20
+    code: "BME-2102"
+    name: "Human Anatomy and Physiology Laboratory"
+    credits: 1.5
+    year: "2nd Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Laboratory study of human organ systems using models and experimental measurements."
+
+  - id: 21
+    code: "CSE-2103"
+    name: "Digital Electronics"
+    credits: 3.0
+    year: "2nd Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Number systems, Boolean algebra, logic gates, combinational and sequential circuits, registers, counters, memory devices."
+
+  - id: 22
+    code: "CSE-2104"
+    name: "Digital Electronics Laboratory"
+    credits: 1.0
+    year: "2nd Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Practical experiments with logic gates, flip-flops, counters and digital ICs."
+
+  - id: 23
+    code: "CSE-2105"
+    name: "Object Oriented Programming and Methodology"
+    credits: 3.0
+    year: "2nd Year"
+    semester: "1st"
+    type: "Theory"
+    description: "OOP concepts using Python: classes, objects, inheritance, polymorphism, encapsulation, and Python for biomedical data analysis."
+
+  - id: 24
+    code: "CSE-2106"
+    name: "Object Oriented Programming Laboratory"
+    credits: 1.0
+    year: "2nd Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Python programming laboratory for biomedical applications."
+
+  - id: 25
+    code: "PHY-2107"
+    name: "Waves and Oscillations, Optics and Thermal Physics"
+    credits: 3.0
+    year: "2nd Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Wave motion, oscillations, optics (interference, diffraction), thermal physics — applied to biomedical sensing and imaging."
+
+  - id: 26
+    code: "PHY-2108"
+    name: "Oscillations, Optics and Thermal Physics Laboratory"
+    credits: 1.0
+    year: "2nd Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Experiments in optics, waves and thermal physics."
+
+  - id: 27
+    code: "HUM-2209"
+    name: "Managerial and Financial Accounting"
+    credits: 2.0
+    year: "2nd Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Basic principles of management, financial accounting relevant to healthcare and engineering organizations."
+
+  # ── 2ND YEAR 2ND SEMESTER ──
+  - id: 28
+    code: "BME-2201"
+    name: "Structure and Properties of Biomaterials"
+    credits: 3.0
+    year: "2nd Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Definition, classification, properties, biocompatibility of metals, ceramics, polymers and composites used in medical devices."
+
+  - id: 29
+    code: "BME-2202"
+    name: "Structure and Properties of Biomaterials Laboratory"
+    credits: 1.5
+    year: "2nd Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "Characterization of biomaterials including mechanical testing, surface analysis and biocompatibility evaluation."
+
+  - id: 30
+    code: "CSE-2203"
+    name: "Signal and Systems"
+    credits: 3.0
+    year: "2nd Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Continuous and discrete-time signals, LTI systems, convolution, Fourier analysis, Z-transform, sampling theorem and filter design."
+
+  - id: 31
+    code: "CSE-2204"
+    name: "Signal and Systems Laboratory"
+    credits: 1.0
+    year: "2nd Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "MATLAB/Python-based laboratory for signal processing and systems analysis."
+
+  - id: 32
+    code: "BIO-2205"
+    name: "Cell and Tissue Engineering"
+    credits: 3.0
+    year: "2nd Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Cell biology, cell signaling, tissue organization, scaffold design, bioreactors, and applications in regenerative medicine."
+
+  - id: 33
+    code: "BIO-2206"
+    name: "Cell and Tissue Engineering Laboratory"
+    credits: 1.0
+    year: "2nd Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "Cell culture techniques, microscopy, scaffold fabrication and tissue characterization."
+
+  - id: 34
+    code: "STAT-2207"
+    name: "Biostatistics"
+    credits: 3.0
+    year: "2nd Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Descriptive statistics, probability, hypothesis testing, regression, ANOVA, survival analysis — applied to clinical and biomedical data."
+
+  - id: 35
+    code: "STAT-2208"
+    name: "Statistics Laboratory"
+    credits: 1.0
+    year: "2nd Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "Statistical analysis using SPSS/R/Python for biomedical datasets."
+
+  - id: 36
+    code: "ICT-2209"
+    name: "Communication Engineering"
+    credits: 2.5
+    year: "2nd Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Analog and digital modulation, PCM, digital transmission techniques (ASK, FSK, PSK), telecommunication systems."
+
+  - id: 37
+    code: "BME-2212"
+    name: "Viva-Voce"
+    credits: 1.0
+    year: "2nd Year"
+    semester: "2nd"
+    type: "Viva"
+    description: "Oral examination covering 2nd year courses."
+
+  # ── 3RD YEAR 1ST SEMESTER ──
+  - id: 38
+    code: "BME-3101"
+    name: "Biomedical Instrumentation and Diagnostics"
+    credits: 3.0
+    year: "3rd Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Physiological transducers, patient monitoring systems, clinical instruments (ECG, EEG, EMG machines), diagnostic equipment design and safety."
+
+  - id: 39
+    code: "BME-3102"
+    name: "Biomedical Instrumentation and Diagnostics Laboratory"
+    credits: 1.5
+    year: "3rd Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Hands-on with patient monitoring equipment, ECG/EEG recording and analysis, biosensor calibration."
+
+  - id: 40
+    code: "BME-3103"
+    name: "Bio-Signal Processing"
+    credits: 3.0
+    year: "3rd Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Acquisition, filtering, feature extraction and classification of ECG, EEG, EMG and other biomedical signals using digital signal processing and machine learning."
+
+  - id: 41
+    code: "BME-3104"
+    name: "Bio-Signal Processing Laboratory"
+    credits: 1.5
+    year: "3rd Year"
+    semester: "1st"
+    type: "Lab"
+    description: "MATLAB/Python-based biomedical signal acquisition and processing experiments."
+
+  - id: 42
+    code: "ICT-3105"
+    name: "Networking and Information System in Medicine"
+    credits: 2.5
+    year: "3rd Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Hospital information systems, PACS, HL7/DICOM standards, telemedicine networks, electronic health records and cybersecurity in healthcare."
+
+  - id: 43
+    code: "ICT-3106"
+    name: "Networking and IS Laboratory"
+    credits: 1.0
+    year: "3rd Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Practical networking and hospital information system laboratory."
+
+  - id: 44
+    code: "BME-3107"
+    name: "Transducer and Sensors for Medical Applications"
+    credits: 3.0
+    year: "3rd Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Principles of transduction, resistive, capacitive, inductive, piezoelectric, optical and electrochemical sensors used in medical devices and wearables."
+
+  - id: 45
+    code: "BME-3108"
+    name: "Transducer and Sensors Laboratory"
+    credits: 1.5
+    year: "3rd Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Design and testing of medical sensors and measurement systems."
+
+  - id: 46
+    code: "BME-3109"
+    name: "Physiological Control Systems"
+    credits: 3.0
+    year: "3rd Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Feedback and control in biological systems, cardiovascular regulation, respiratory control, pupil response, mathematical modelling of physiological systems."
+
+  # ── 3RD YEAR 2ND SEMESTER ──
+  - id: 47
+    code: "BME-3201"
+    name: "Medical Imaging"
+    credits: 3.0
+    year: "3rd Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "X-ray, CT, MRI, ultrasound, nuclear medicine and optical imaging — physical principles, instrumentation, image formation and clinical applications."
+
+  - id: 48
+    code: "BME-3202"
+    name: "Medical Imaging Laboratory"
+    credits: 1.5
+    year: "3rd Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "Image processing experiments using MATLAB/Python; hands-on with ultrasound and X-ray image analysis."
+
+  - id: 49
+    code: "BME-3203"
+    name: "Embedded System"
+    credits: 3.0
+    year: "3rd Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Microcontrollers, real-time operating systems, interfacing, embedded C programming and design of embedded biomedical devices."
+
+  - id: 50
+    code: "BME-3204"
+    name: "Embedded System Laboratory"
+    credits: 1.5
+    year: "3rd Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "Arduino/ARM microcontroller based biomedical device design laboratory."
+
+  - id: 51
+    code: "BME-3205"
+    name: "Rehabilitation Engineering"
+    credits: 3.0
+    year: "3rd Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Assistive technologies, prosthetics, orthotics, wheelchair design, functional electrical stimulation, sensory aids for disabled persons."
+
+  - id: 52
+    code: "BME-3206"
+    name: "Rehabilitation Engineering Laboratory"
+    credits: 1.5
+    year: "3rd Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "Design and testing of assistive and rehabilitation devices."
+
+  - id: 53
+    code: "BME-3207"
+    name: "Brain and Cognitive Systems"
+    credits: 3.0
+    year: "3rd Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Neuroscience fundamentals, brain organization, vision, hearing, motor systems, cognitive neuroscience and brain-computer interface overview."
+
+  - id: 54
+    code: "BME-3209"
+    name: "Telemedicine Systems"
+    credits: 3.0
+    year: "3rd Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Telemedicine concepts, remote patient monitoring, mobile health (mHealth), telecardiology, teledermatology and e-health systems."
+
+  - id: 55
+    code: "BME-3212"
+    name: "Viva-Voce"
+    credits: 1.0
+    year: "3rd Year"
+    semester: "2nd"
+    type: "Viva"
+    description: "Oral examination covering 3rd year courses."
+
+  # ── 4TH YEAR 1ST SEMESTER ──
+  - id: 56
+    code: "BME-4101"
+    name: "Healthcare and Clinical Engineering"
+    credits: 3.0
+    year: "4th Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Clinical engineering practice, medical device management, equipment lifecycle, clinical risk management and regulatory affairs."
+
+  - id: 57
+    code: "BME-4102"
+    name: "Healthcare and Clinical Engineering Laboratory"
+    credits: 1.5
+    year: "4th Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Medical equipment safety testing, calibration, maintenance procedures and acceptance testing."
+
+  - id: 58
+    code: "BME-4103"
+    name: "Biomechanics"
+    credits: 3.0
+    year: "4th Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Mechanics of biological tissues, bone and joint biomechanics, gait analysis, cardiovascular biomechanics, soft tissue mechanics."
+
+  - id: 59
+    code: "BME-4104"
+    name: "Biomechanics Laboratory"
+    credits: 1.5
+    year: "4th Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Material testing, gait analysis experiments and computational biomechanics simulations."
+
+  - id: 60
+    code: "BME-4105"
+    name: "Neural Engineering"
+    credits: 3.0
+    year: "4th Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Neuron models, neural signal recording, brain-computer interfaces, deep brain stimulation, neuroprosthetics and cortical mapping."
+
+  - id: 61
+    code: "BME-4106"
+    name: "Neural Engineering Laboratory"
+    credits: 1.5
+    year: "4th Year"
+    semester: "1st"
+    type: "Lab"
+    description: "BCI experiments, neural signal processing and neuroprosthetic device prototyping."
+
+  - id: 62
+    code: "BME-4107"
+    name: "Bio-Informatics"
+    credits: 3.0
+    year: "4th Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Sequence alignment, genomics, proteomics, biological databases, molecular docking, drug discovery and systems biology."
+
+  - id: 63
+    code: "BME-4108"
+    name: "Bio-Informatics Laboratory"
+    credits: 1.0
+    year: "4th Year"
+    semester: "1st"
+    type: "Lab"
+    description: "Bioinformatics tools: BLAST, GenBank, PyMOL and computational drug design."
+
+  - id: 64
+    code: "BME-4109"
+    name: "Pharmaceutical Technology"
+    credits: 2.5
+    year: "4th Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Drug formulation, dosage forms, pharmacokinetics, drug delivery systems and pharmaceutical manufacturing."
+
+  - id: 65
+    code: "HUM-4111"
+    name: "Professional Ethics"
+    credits: 2.0
+    year: "4th Year"
+    semester: "1st"
+    type: "Theory"
+    description: "Engineering ethics, professional responsibility, intellectual property, safety and legal aspects of biomedical engineering practice."
+
+  - id: 66
+    code: "BME-4112"
+    name: "Fieldwork / Industrial Tour"
+    credits: 1.0
+    year: "4th Year"
+    semester: "1st"
+    type: "Fieldwork"
+    description: "Industrial visit to hospitals, medical device companies and healthcare facilities."
+
+  # ── 4TH YEAR 2ND SEMESTER ──
+  - id: 67
+    code: "BME-4201"
+    name: "Nuclear Medicine"
+    credits: 3.0
+    year: "4th Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Radioactivity, radioisotopes in medicine, SPECT, PET imaging, radiation therapy, radiation safety and dosimetry."
+
+  - id: 68
+    code: "BME-4202"
+    name: "Nuclear Medicine Laboratory"
+    credits: 1.5
+    year: "4th Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "Experiments with radiation detection, dosimetry and nuclear imaging simulation."
+
+  - id: 69
+    code: "BME-4203"
+    name: "Biomedical Microsystems"
+    credits: 3.0
+    year: "4th Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "MEMS, microfluidics, lab-on-chip, biosensors, nanomaterials and miniaturized biomedical devices."
+
+  - id: 70
+    code: "BME-4204"
+    name: "Biomedical Microsystems Laboratory"
+    credits: 1.5
+    year: "4th Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "Microfluidics device design, biosensor fabrication and characterization experiments."
+
+  - id: 71
+    code: "BME-4205"
+    name: "Biological Modeling and Simulation"
+    credits: 3.0
+    year: "4th Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Mathematical modelling of physiological systems, compartmental models, pharmacokinetics, thermoregulation, neuromuscular models, MATLAB/OpenCV simulation."
+
+  - id: 72
+    code: "BME-4206"
+    name: "Biological Modeling and Simulation Laboratory"
+    credits: 1.5
+    year: "4th Year"
+    semester: "2nd"
+    type: "Lab"
+    description: "MATLAB/OpenCV simulations: cardiac output, respiratory system, drug delivery, eye movement, thermoregulatory systems."
+
+  - id: 73
+    code: "BME-4207"
+    name: "Hospital Management System"
+    credits: 3.0
+    year: "4th Year"
+    semester: "2nd"
+    type: "Theory"
+    description: "Hospital organization, planning, clinical services, biomedical department management, material management, legal aspects and quality assurance."
+
+  - id: 74
+    code: "BME-4210"
+    name: "Project / Thesis"
+    credits: 4.0
+    year: "4th Year"
+    semester: "2nd"
+    type: "Project"
+    description: "Independent research project or design project under faculty supervision. Evaluated in two terms: 30% at end of 4th Year 1st Semester and 70% at end of 4th Year 2nd Semester."
+
+  - id: 75
+    code: "BME-4212"
+    name: "Viva-Voce (Final)"
+    credits: 1.0
+    year: "4th Year"
+    semester: "2nd"
+    type: "Viva"
+    description: "Comprehensive oral examination covering 4th year courses, student attitude and co-curricular activities."
+
+labs:
+  - id: 1
+    name: "Basic Biomedical Engineering Laboratory"
+    description: "Equipped for introductory BME experiments including blood pressure measurement, BMI calculation, skeletal system study and familiarization with basic biomedical instruments."
+    equipment: "Sphygmomanometer, weighing scale, skeletal model, basic biomedical instruments"
+    capacity: ""
+    image: ""
+    link: ""
+
+  - id: 2
+    name: "Bio-Signal Processing Laboratory"
+    description: "Dedicated facility for acquisition and digital processing of ECG, EEG and EMG signals using MATLAB and Python, with hardware biosignal acquisition systems."
+    equipment: "ECG machine, EEG acquisition system, EMG system, MATLAB/Python workstations, oscilloscopes"
+    capacity: ""
+    image: ""
+    link: ""
+
+  - id: 3
+    name: "Biomedical Instrumentation & Diagnostics Laboratory"
+    description: "Hands-on laboratory for clinical biomedical instruments, patient monitoring systems and diagnostic equipment including physiological transducers."
+    equipment: "Patient monitor, ECG recorder, pulse oximeter, spirometer, physiological transducers"
+    capacity: ""
+    image: ""
+    link: ""
+
+  - id: 4
+    name: "Medical Imaging Laboratory"
+    description: "Image processing and analysis laboratory with MATLAB/Python-based tools for CT, MRI and ultrasound image processing experiments."
+    equipment: "MATLAB/Python workstations, ultrasound image datasets, CT/MRI DICOM viewers, image processing toolbox"
+    capacity: ""
+    image: ""
+    link: ""
+
+  - id: 5
+    name: "Embedded Systems Laboratory"
+    description: "Microcontroller-based biomedical device design laboratory using Arduino and ARM platforms for prototyping medical instruments."
+    equipment: "Arduino boards, ARM development kits, sensors, actuators, oscilloscopes, function generators"
+    capacity: ""
+    image: ""
+    link: ""
+
+  - id: 6
+    name: "Neural Engineering & BCI Laboratory"
+    description: "Brain-computer interface research lab for neural signal recording, processing and neuroprosthetic device prototyping."
+    equipment: "EEG headsets, signal processing workstations, BCI software (OpenBCI, BrainBay)"
+    capacity: ""
+    image: ""
+    link: ""
+
+  - id: 7
+    name: "Biomaterials Laboratory"
+    description: "Facility for characterization and testing of biomaterials including polymer synthesis, mechanical testing and surface analysis."
+    equipment: "Optical microscope, mechanical testing setup, UV-Vis spectrophotometer, centrifuge, cell culture hood"
+    capacity: ""
+    image: ""
+    link: ""
+
+  - id: 8
+    name: "Human Anatomy & Physiology Laboratory"
+    description: "Laboratory for study of human organ systems using anatomical models, physiological measurement equipment and microscopy."
+    equipment: "Human anatomical models, microscopes, physiological measurement devices"
+    capacity: ""
+    image: ""
+    link: ""
+
+research_areas:
+  - id: 1
+    title: "Biomedical Signal Processing & AI Diagnostics"
+    description: "Development of AI-powered diagnostic algorithms for ECG, EEG, EMG and other biosignals using deep learning, convolutional neural networks and time-series analysis for real-time clinical decision support."
+    tags: "ECG, EEG, EMG, Deep Learning, CNN, LSTM, Python, MATLAB"
+    lead_faculty: ""
+    image: ""
+    link: ""
+
+  - id: 2
+    title: "Medical Imaging & Image Processing"
+    description: "Research on CT, MRI, ultrasound and X-ray image enhancement, segmentation and classification using machine learning for early disease detection and improved diagnostic accuracy."
+    tags: "CT, MRI, Ultrasound, Image Segmentation, Machine Learning, DICOM"
+    lead_faculty: ""
+    image: ""
+    link: ""
+
+  - id: 3
+    title: "Neural Engineering & Brain-Computer Interface (BCI)"
+    description: "Non-invasive BCI research using SSVEP, P300 and motor imagery paradigms for assistive technologies targeting motor-disabled patients including stroke and ALS patients."
+    tags: "BCI, SSVEP, P300, Motor Imagery, Neuroprosthetics, EEG"
+    lead_faculty: ""
+    image: ""
+    link: ""
+
+  - id: 4
+    title: "Biomaterials & Tissue Engineering"
+    description: "Engineering smart biomaterials, 3D-printed scaffolds and hydrogels for wound healing, bone regeneration, cartilage repair and organ-on-chip applications."
+    tags: "3D Bioprinting, Hydrogels, Scaffold, Nanoparticles, Regenerative Medicine"
+    lead_faculty: ""
+    image: ""
+    link: ""
+
+  - id: 5
+    title: "Rehabilitation Engineering & Assistive Technology"
+    description: "Design and development of prosthetic limbs, orthotic devices, functional electrical stimulation systems and smart wheelchairs for people with physical disabilities."
+    tags: "Prosthetics, Orthotics, FES, Assistive Technology, Robotics"
+    lead_faculty: ""
+    image: ""
+    link: ""
+
+  - id: 6
+    title: "Telemedicine & eHealth Systems"
+    description: "Development of remote patient monitoring platforms, mobile health (mHealth) apps and hospital information systems for improving healthcare delivery in rural Bangladesh."
+    tags: "Telemedicine, mHealth, Remote Monitoring, IoT, HL7, FHIR"
+    lead_faculty: ""
+    image: ""
+    link: ""
+
+collaborations: []
+
+batches:
+  - id: 1
+    year: "2017-18"
+    program: "BSc BME"
+    current: "Graduated (1st Batch)"
+    description: "Pioneering batch of IU-BME"
+    count: 0
+
+  - id: 2
+    year: "2018-19"
+    program: "BSc BME"
+    current: "Graduated (2nd Batch)"
+    description: ""
+    count: 0
+
+  - id: 3
+    year: "2019-20"
+    program: "BSc BME"
+    current: "Graduated (3rd Batch)"
+    description: ""
+    count: 0
+
+  - id: 4
+    year: "2020-21"
+    program: "BSc BME"
+    current: "4th Year (Final Semester)"
+    description: "Currently in thesis phase"
+    count: 0
+
+  - id: 5
+    year: "2021-22"
+    program: "BSc BME"
+    current: "3rd Year"
+    description: ""
+    count: 0
+
+  - id: 6
+    year: "2022-23"
+    program: "BSc BME"
+    current: "2nd Year"
+    description: "Following 2022-23 syllabus"
+    count: 0
+
+  - id: 7
+    year: "2023-24"
+    program: "BSc BME"
+    current: "1st Year"
+    description: ""
+    count: 0
+
+  - id: 8
+    year: "2024-25"
+    program: "BSc BME"
+    current: "1st Year (Running)"
+    description: "Currently running session"
+    count: 0
+
+alumni: []
